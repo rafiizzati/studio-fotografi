@@ -1,4 +1,5 @@
 <x-layouts.customer>
-    <h1 class="text-2xl font-bold mb-4">Selamat Datang di Studio Fotografi</h1>
-    <p class="text-zinc-600">Halaman katalog layanan dan peralatan akan tampil di sini.</p>
+    <h1 class="text-3xl font-bold mb-8 text-center">Selamat Datang di Studio Fotografi</h1>
+    
+    <livewire:photography::public-catalog />
 </x-layouts.customer>
