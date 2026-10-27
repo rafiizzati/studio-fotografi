@@ -76,4 +76,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->role === 'customer' && $this->status === 'active';
     }
+        public function schedules(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PhotographerSchedule::class, 'photographer_id');
+    }
 }
