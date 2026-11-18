@@ -1,208 +1,147 @@
+@php
+    $rp = fn ($n) => 'Rp ' . number_format($n, 0, ',', '.');
+    $hargaLayanan = $services->count() ? $rp($services->min('price')) : null;
+    $hargaAlat    = $equipment->count() ? $rp($equipment->min('rental_price_per_day')) . ' / hari' : null;
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Fotografi</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+    $langkah = [
+        ['Pilih paket', 'Wisuda, produk UMKM, atau prewedding. Lihat durasi dan harganya dulu.'],
+        ['Tentukan jadwal', 'Pilih tanggal dan sesi pagi, siang, atau sore. Satu sesi untuk satu pesanan.'],
+        ['Tambah alat', 'Butuh kamera, lensa, atau lighting ekstra? Tandai saja, harganya per hari.'],
+        ['Datang dan terima hasil', 'Preview dikirim lewat cloud drive di hari sesi selesai.'],
+    ];
 
-<body class="bg-[#faf8f3] text-[#4b4035]">
+    $alasan = [
+        ['Peralatan selalu terawat', 'Setiap kamera dan lensa dibersihkan serta dicek fungsinya sebelum disewakan.',
+            'M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'],
+        ['Fotografer berpengalaman', 'Tim fotografer kami menangani wedding, wisuda, dan foto produk.',
+            'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0'],
+        ['Hasil cepat', 'File preview dikirim lewat cloud drive di hari sesi selesai.',
+            'M13 3L5 14h6l-1 7 8-11h-6z'],
+    ];
+@endphp
 
-    <!-- Navbar -->
-    <nav class="sticky top-0 z-50 flex items-center justify-between bg-white/95 px-8 py-5 shadow-sm backdrop-blur">
-        <a href="/" class="text-2xl font-bold tracking-wide text-[#a4864f]">
-            Studio Fotografi
-        </a>
+<x-public-layout title="Studio Fotografi">
 
-        <div class="flex items-center gap-6">
-            <a href="#beranda" class="transition hover:text-[#a4864f]">Beranda</a>
-            <a href="#tentang" class="transition hover:text-[#a4864f]">Tentang</a>
-            <a href="#layanan" class="transition hover:text-[#a4864f]">Layanan</a>
-
-            <a href="{{ route('login') }}"
-               class="rounded-full bg-[#a4864f] px-6 py-2.5 font-semibold text-white transition hover:bg-[#896b39]">
-                Login
-            </a>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <section id="beranda" class="px-8 py-28 text-center">
-        <p class="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-[#a4864f]">
-            Studio Fotografi Profesional
-        </p>
-
-        <h1 class="mx-auto max-w-4xl text-4xl font-bold leading-tight text-[#493d30] md:text-6xl">
-            Abadikan Setiap Momen Berharga Anda
-        </h1>
-
-        <p class="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-[#817568]">
-            Kami membantu mengabadikan momen spesial melalui layanan
-            fotografi profesional dengan hasil berkualitas dan penuh cerita.
-        </p>
-
-        <div class="mt-10 flex flex-wrap justify-center gap-4">
-            <a href="#layanan"
-               class="rounded-full bg-[#a4864f] px-8 py-3 font-semibold text-white transition hover:bg-[#896b39]">
-                Lihat Layanan
-            </a>
-
-            <a href="{{ route('login') }}"
-               class="rounded-full border border-[#a4864f] px-8 py-3 font-semibold text-[#a4864f] transition hover:bg-[#f3ecdf]">
-                Masuk Akun
-            </a>
-        </div>
-    </section>
-
-    <!-- Tentang Studio -->
-    <section id="tentang" class="bg-white px-8 py-24 text-center">
-        <div class="mx-auto max-w-3xl">
-            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-[#a4864f]">
-                Tentang Kami
+    {{-- Hero --}}
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-8 pt-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 lg:pt-16">
+        <div>
+            <h1 class="font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+                Abadikan momen, lengkapi perlengkapan kreatifmu
+            </h1>
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-mute">
+                Sesi foto profesional dan sewa kamera, lensa, serta lighting dalam satu tempat.
             </p>
 
-            <h2 class="mt-4 text-3xl font-bold text-[#493d30] md:text-4xl">
-                Mengenal Studio Fotografi
-            </h2>
+            <div class="mt-9 flex flex-wrap gap-3">
+                <x-button :href="route('layanan')" size="lg">Lihat layanan</x-button>
+                <x-button :href="route('sewa-alat')" variant="ghost" size="lg">Sewa alat</x-button>
+            </div>
 
-            <div class="mx-auto mt-6 h-1 w-16 rounded-full bg-[#c6a66b]"></div>
+            <ul class="mt-10 space-y-2.5 text-sm text-mute">
+                @foreach (['Fungsi alat dicek bersama sebelum serah terima', 'Preview hasil dikirim di hari sesi selesai'] as $poin)
+                    <li class="flex items-center gap-2.5">
+                        <svg viewBox="0 0 20 20" class="h-4 w-4 flex-none text-sage" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+                        {{ $poin }}
+                    </li>
+                @endforeach
+            </ul>
+        </div>
 
-            <p class="mt-8 text-lg leading-relaxed text-[#817568]">
-                Studio Fotografi merupakan layanan fotografi yang
-                berkomitmen memberikan pengalaman pemotretan terbaik.
-                Kami mengutamakan kreativitas, kualitas, dan kepuasan
-                pelanggan dalam setiap hasil karya.
-            </p>
+        <x-viewfinder :service="$hargaLayanan ? 'Mulai ' . $hargaLayanan : null"
+                      :rent="$hargaAlat ? 'Mulai ' . $hargaAlat : null"
+                      class="mx-auto aspect-[4/5] w-full max-w-md sm:aspect-[5/4] sm:max-w-none lg:aspect-[4/5]" />
+    </section>
+
+    {{-- Paket populer --}}
+    <section class="mx-auto max-w-6xl px-5 pt-20">
+        <div class="mb-8 flex items-end justify-between gap-4">
+            <div>
+                <h2 class="font-display text-3xl font-semibold tracking-tight md:text-4xl">Paket studio populer</h2>
+                <p class="mt-2 text-mute">Pilih paket, lalu pesan slot yang kamu mau.</p>
+            </div>
+            <a href="{{ route('layanan') }}" class="shrink-0 text-sm font-semibold text-brass underline-offset-4 hover:underline">Lihat semua</a>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            @forelse ($services->take(3) as $service)
+                <x-service-card :service="$service" />
+            @empty
+                <x-empty-state title="Belum ada layanan aktif" text="Paket foto akan muncul di sini setelah ditambahkan." />
+            @endforelse
         </div>
     </section>
 
-    <!-- Layanan -->
-    <section id="layanan" class="px-8 py-24">
-        <div class="mx-auto max-w-6xl">
+    {{-- Cara pesan --}}
+    <section class="mx-auto max-w-6xl px-5 pt-24">
+        <h2 class="font-display text-3xl font-semibold tracking-tight md:text-4xl">Pesan dalam empat langkah</h2>
 
-            <div class="text-center">
-                <p class="text-sm font-semibold uppercase tracking-[0.3em] text-[#a4864f]">
-                    Layanan Kami
-                </p>
+        <ol class="mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
+            @foreach ($langkah as $i => [$judul, $isi])
+                <li class="relative md:pr-4">
+                    @if (! $loop->last)
+                        <span class="absolute left-12 top-5 hidden h-px w-[calc(100%-3rem)] bg-line md:block" aria-hidden="true"></span>
+                    @endif
+                    <span class="relative grid h-10 w-10 place-items-center rounded-full bg-ink font-display text-base font-semibold text-white">{{ $i + 1 }}</span>
+                    <h3 class="mt-4 font-display text-lg font-semibold">{{ $judul }}</h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-mute">{{ $isi }}</p>
+                </li>
+            @endforeach
+        </ol>
+    </section>
 
-                <h2 class="mt-4 text-3xl font-bold text-[#493d30] md:text-4xl">
-                    Pilihan Layanan Fotografi
-                </h2>
-
-                <div class="mx-auto mt-6 h-1 w-16 rounded-full bg-[#c6a66b]"></div>
-
-                <p class="mt-5 text-[#817568]">
-                    Temukan layanan fotografi yang sesuai dengan kebutuhan Anda.
-                </p>
+    {{-- Sewa alat --}}
+    <section id="sewa-alat" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-24">
+        <div class="mb-8 flex items-end justify-between gap-4">
+            <div>
+                <h2 class="font-display text-3xl font-semibold tracking-tight md:text-4xl">Kamera dan lensa pilihan</h2>
+                <p class="mt-2 text-mute">Harga per hari, cukup e-KTP dan deposit jaminan.</p>
             </div>
+            <a href="{{ route('sewa-alat') }}" class="shrink-0 text-sm font-semibold text-brass underline-offset-4 hover:underline">Semua alat</a>
+        </div>
 
-            <div class="mt-14 grid gap-8 md:grid-cols-3">
-
-                <!-- Foto Wedding -->
-                <div class="group overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
-                    <img
-                        src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop"
-                        alt="Fotografi Wedding"
-                        class="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
-                    >
-
-                    <div class="p-7">
-                        <h3 class="text-xl font-bold text-[#a4864f]">
-                            Foto Wedding
-                        </h3>
-
-                        <p class="mt-3 leading-relaxed text-[#817568]">
-                            Mengabadikan momen pernikahan dengan hasil
-                            foto yang indah, romantis, dan berkesan.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Foto Produk -->
-                <div class="group overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
-                    <img
-                        src="https://images.unsplash.com/photo-1523270971478-8f0c6e0b2b4d?w=800&auto=format&fit=crop"
-                        alt="Fotografi Produk"
-                        class="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
-                    >
-
-                    <div class="p-7">
-                        <h3 class="text-xl font-bold text-[#a4864f]">
-                            Foto Produk
-                        </h3>
-
-                        <p class="mt-3 leading-relaxed text-[#817568]">
-                            Fotografi produk profesional untuk kebutuhan
-                            promosi bisnis dan pemasaran.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Foto Portrait -->
-                <div class="group overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
-                    <img
-                        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&auto=format&fit=crop"
-                        alt="Fotografi Portrait"
-                        class="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
-                    >
-
-                    <div class="p-7">
-                        <h3 class="text-xl font-bold text-[#a4864f]">
-                            Foto Portrait
-                        </h3>
-
-                        <p class="mt-3 leading-relaxed text-[#817568]">
-                            Sesi pemotretan individu dengan konsep dan
-                            gaya yang disesuaikan dengan keinginan Anda.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            @forelse ($equipment->take(3) as $item)
+                <x-gear-card :item="$item" />
+            @empty
+                <x-empty-state title="Belum ada alat tersedia" text="Alat sewa akan muncul di sini setelah stoknya diisi." />
+            @endforelse
         </div>
     </section>
 
-    
-<!-- Ajakan Login -->
-<section class="bg-[#a4864f] px-8 py-24 text-center text-white">
-    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-[#f3e8d2]">
-        Studio Fotografi
-    </p>
+    {{-- Kenapa memilih kami --}}
+    <section class="mx-auto grid max-w-6xl gap-10 px-5 pt-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+        <h2 class="font-display text-3xl font-semibold tracking-tight md:text-4xl">Kenapa memilih kami</h2>
 
-    <h2 class="mx-auto mt-8 max-w-3xl text-3xl font-bold leading-relaxed md:text-4xl">
-        Siap Mengabadikan Momen Anda?
-    </h2>
+        <div class="divide-y divide-line border-y border-line">
+            @foreach ($alasan as [$judul, $isi, $ikon])
+                <div class="flex gap-5 py-6">
+                    <span class="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-brass-soft text-brass-deep">
+                        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $ikon }}"/></svg>
+                    </span>
+                    <div>
+                        <h3 class="font-display text-lg font-semibold">{{ $judul }}</h3>
+                        <p class="mt-1 text-sm leading-relaxed text-mute">{{ $isi }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </section>
 
-    <p class="mx-auto mt-7 max-w-xl text-base leading-8 text-[#f8f0e3]">
-        Masuk ke akun Anda untuk mulai menikmati layanan
-        Studio Fotografi.
-    </p>
+    {{-- CTA --}}
+    <section class="mx-auto mt-24 max-w-6xl px-5">
+        <div class="overflow-hidden rounded-[2rem] bg-ink text-white">
+            <div class="perf mt-3" aria-hidden="true"></div>
+            <div class="flex flex-col items-start justify-between gap-6 px-6 py-10 md:flex-row md:items-center md:px-12 md:py-14">
+                <div>
+                    <h2 class="font-display text-3xl font-semibold tracking-tight md:text-4xl">Siap mengabadikan momen Anda?</h2>
+                    <p class="mt-2 text-white/65">Masuk ke akun untuk memesan sesi foto atau menyewa alat.</p>
+                </div>
+                <x-button :href="auth()->check() ? route('dashboard') : route('login')" size="lg" class="shrink-0">
+                    {{ auth()->check() ? 'Buka dashboard' : 'Masuk sekarang' }}
+                </x-button>
+            </div>
+            <div class="perf mb-3" aria-hidden="true"></div>
+        </div>
+    </section>
 
-    <a href="{{ route('login') }}"
-       class="mt-10 inline-block rounded-full bg-white px-10 py-4 font-semibold text-[#947440] shadow-md transition hover:bg-[#f3ecdf] hover:shadow-lg">
-        Login Sekarang
-    </a>
-</section>
-
-
-    <!-- Footer -->
-    <footer class="bg-[#493d30] px-8 py-10 text-center text-[#e9dfd0]">
-        <p class="text-xl font-bold text-[#d4b77e]">
-            Studio Fotografi
-        </p>
-
-        <p class="mt-3 text-sm text-[#c9bba7]">
-            Mengabadikan Momen, Menyimpan Kenangan.
-        </p>
-
-        <div class="mx-auto my-5 h-px max-w-xs bg-[#74634e]"></div>
-
-        <p class="text-sm text-[#c9bba7]">
-            © {{ date('Y') }} Studio Fotografi. All Rights Reserved.
-        </p>
-    </footer>
-
-</body>
-</html>
+</x-public-layout>

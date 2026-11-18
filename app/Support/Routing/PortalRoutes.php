@@ -7,15 +7,6 @@ use Illuminate\Support\Facades\Route;
 
 final class PortalRoutes
 {
-    /** Portal pelanggan (publik). */
-    public static function customer(Closure|string $routes): void
-    {
-        Route::middleware('web')
-            ->prefix('studio')
-            ->name('customer.')
-            ->group($routes);
-    }
-
     /** Portal operator/fotografer (internal). */
     public static function photographer(Closure|string $routes): void
     {

@@ -11,7 +11,6 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function (): void {
-            \App\Support\Routing\PortalRoutes::customer(base_path('routes/customer.php'));
             \App\Support\Routing\PortalRoutes::photographer(base_path('routes/photographer.php'));
             \App\Support\Routing\PortalRoutes::admin(base_path('routes/admin.php'));
         },
