@@ -15,6 +15,7 @@ class PhotographyService extends Model
         'price',
         'duration_hours',
         'status',
+        'image',
     ];
 
     protected function casts(): array

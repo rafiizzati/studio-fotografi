@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\Models\PhotographerCommission;
+use App\Models\PhotographerBankAccount;
+use App\Observers\AuditLogObserver;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +28,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // Daftarkan Observer untuk mencatat aktivitas Admin
+        User::observe(AuditLogObserver::class);
+        PhotographerCommission::observe(AuditLogObserver::class);
+        PhotographerBankAccount::observe(AuditLogObserver::class);
     }
 
     /**

@@ -1,7 +1,8 @@
 <?php
-
+use App\Http\Controllers\PhotographerDashboardController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/dashboard', function () {
-    return view('photographer.dashboard');
-})->name('dashboard');
+Route::get('/dashboard', [
+    PhotographerDashboardController::class,
+    'index',
+])->name('dashboard');

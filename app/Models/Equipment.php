@@ -18,6 +18,7 @@ class Equipment extends Model
         'rental_price_per_day',
         'stock',
         'condition',
+        'image',
     ];
 
     protected function casts(): array
