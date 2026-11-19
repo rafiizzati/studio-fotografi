@@ -1,2 +1,9 @@
+
 *
 !.gitignore
+
+!equipment/
+!equipment/**
+
+!photography-services/
+!photography-services/**
