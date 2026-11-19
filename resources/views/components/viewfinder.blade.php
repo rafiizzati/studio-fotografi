@@ -1,17 +1,23 @@
 {{--
-    Hero dengan foto asli. Letakkan fotonya di:  public/images/hero.jpg
+    Hero dengan foto asli. Letakkan fotonya di:  public/images/hero.jpg (atau .jpeg/.png/.webp)
     (disarankan potret/persegi, minimal 1200px). Kalau file belum ada,
     dipakai ilustrasi statis sebagai cadangan. Tidak ada animasi.
 --}}
 @props(['service' => null, 'rent' => null])
 
-@php $foto = file_exists(public_path('images/hero.jpg')); @endphp
+@php
+    // Cari public/images/hero.(jpg|jpeg|png|webp)
+    $foto = collect(['jpg', 'jpeg', 'png', 'webp'])
+        ->map(fn ($ext) => "images/hero.$ext")
+        ->first(fn ($path) => file_exists(public_path($path)));
+@endphp
+
 
 <figure {{ $attributes->class('relative isolate overflow-hidden rounded-[2rem] bg-ink shadow-2xl shadow-ink/25') }}
         aria-label="Foto hasil sesi studio">
 
     @if ($foto)
-        <img src="{{ asset('images/hero.jpg') }}" alt="Contoh hasil foto Studio Fotografi"
+        <img src="{{ asset($foto) }}" alt="Contoh hasil foto Studio Fotografi"
              class="absolute inset-0 h-full w-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/70" aria-hidden="true"></div>
     @else

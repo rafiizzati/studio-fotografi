@@ -85,6 +85,7 @@ new class extends Component
         $this->duration_hours = $service->duration_hours;
         $this->currentImage = $service->image;
         $this->image = null;
+        $this->js('window.scrollTo({ top: 0, behavior: "smooth" })');
     }
 
     public function cancelEdit()
