@@ -1,22 +1,21 @@
-
 <x-layouts::app :title="__('Riwayat Audit Log')">
 
     <div class="flex flex-col gap-6">
 
+        {{-- Judul halaman --}}
         <div>
-            <h1 class="text-2xl font-bold">
+            <h1 class="text-2xl font-bold text-white">
                 Riwayat Audit Log
             </h1>
 
-            <p class="text-sm text-zinc-500">
+            <p class="mt-1 text-sm text-zinc-400">
                 Pantau aktivitas dan perubahan data yang dilakukan oleh Admin.
             </p>
         </div>
 
-        {{-- Filter Audit Log --}}
-        <div class="rounded-xl border border-zinc-200 p-6 dark:border-zinc-700">
-
-            <h2 class="mb-4 text-lg font-semibold">
+        {{-- Filter --}}
+        <div class="rounded-xl border border-zinc-700 bg-zinc-900 p-6 shadow-lg">
+            <h2 class="mb-4 text-lg font-bold text-white">
                 Filter Riwayat Aktivitas
             </h2>
 
@@ -26,63 +25,52 @@
                 class="grid grid-cols-1 gap-4 md:grid-cols-3"
             >
 
+                {{-- Jenis aktivitas --}}
                 <div>
-                    <label class="mb-2 block text-sm font-medium">
+                    <label class="mb-2 block text-sm font-medium text-zinc-300">
                         Jenis Aktivitas
                     </label>
 
                     <select
                         name="action"
-                        class="w-full rounded-lg border border-zinc-300 bg-transparent p-3 dark:border-zinc-600 dark:bg-zinc-900 dark:text-white"
+                        class="w-full rounded-lg border border-zinc-700 bg-zinc-800 p-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                     >
-                        <option value="" class="bg-white text-gray-900 dark:bg-zinc-900 dark:text-white">
+                        <option value="" @selected(request()->query('action', '') === '')>
                             Semua Aktivitas
                         </option>
 
-                        <option
-                            value="create"
-                            class="bg-white text-gray-900 dark:bg-zinc-900 dark:text-white"
-                            @selected(request('action') === 'create')
-                        >
+                        <option value="create" @selected(request()->query('action') === 'create')>
                             Create
                         </option>
 
-                        <option
-                            value="update"
-                            class="bg-white text-gray-900 dark:bg-zinc-900 dark:text-white"
-                            @selected(request('action') === 'update')
-                        >
+                        <option value="update" @selected(request()->query('action') === 'update')>
                             Update
                         </option>
 
-                        <option
-                            value="delete"
-                            class="bg-white text-gray-900 dark:bg-zinc-900 dark:text-white"
-                            @selected(request('action') === 'delete')
-                        >
+                        <option value="delete" @selected(request()->query('action') === 'delete')>
                             Delete
                         </option>
                     </select>
                 </div>
 
+                {{-- Modul --}}
                 <div>
-                    <label class="mb-2 block text-sm font-medium">
+                    <label class="mb-2 block text-sm font-medium text-zinc-300">
                         Modul
                     </label>
 
                     <select
                         name="module"
-                        class="w-full rounded-lg border border-zinc-300 bg-transparent p-3 dark:border-zinc-600 dark:bg-zinc-900 dark:text-white"
+                        class="w-full rounded-lg border border-zinc-700 bg-zinc-800 p-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                     >
-                        <option value="" class="bg-white text-gray-900 dark:bg-zinc-900 dark:text-white">
+                        <option value="" @selected(request()->query('module', '') === '')>
                             Semua Modul
                         </option>
 
-                        @foreach ($auditLogs->getCollection()->pluck('module')->unique() as $module)
+                        @foreach ($modules as $module)
                             <option
                                 value="{{ $module }}"
-                                class="bg-white text-gray-900 dark:bg-zinc-900 dark:text-white"
-                                @selected(request('module') === $module)
+                                @selected(request()->query('module') === $module)
                             >
                                 {{ ucfirst(str_replace('_', ' ', $module)) }}
                             </option>
@@ -90,155 +78,157 @@
                     </select>
                 </div>
 
+                {{-- Tombol --}}
                 <div class="flex items-end gap-2">
-
                     <button
                         type="submit"
-                        class="rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700"
+                        class="rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-amber-400"
                     >
                         Terapkan Filter
                     </button>
 
                     <a
                         href="{{ route('admin.audit-logs.index') }}"
-                        class="rounded-lg border border-zinc-300 px-5 py-3 font-medium hover:bg-zinc-100 dark:border-zinc-600 dark:hover:bg-zinc-800"
+                        class="rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-800"
                     >
                         Reset
                     </a>
-
                 </div>
 
             </form>
         </div>
 
-        {{-- Tabel Audit Log --}}
-        <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
+        {{-- Tabel audit log --}}
+        <div class="overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-lg">
 
-            <div class="p-4">
-                <h2 class="text-lg font-semibold">
+            <div class="border-b border-zinc-700 p-6">
+                <h2 class="text-lg font-bold text-white">
                     Daftar Riwayat Aktivitas
                 </h2>
 
-                <p class="text-sm text-zinc-500">
+                <p class="mt-1 text-sm text-zinc-400">
                     Menampilkan catatan aktivitas terbaru.
                 </p>
             </div>
 
-            <table class="w-full text-sm">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
 
-                <thead class="bg-zinc-100 dark:bg-zinc-800">
-                    <tr>
-                        <th class="p-3 text-left">No.</th>
-                        <th class="p-3 text-left">Admin</th>
-                        <th class="p-3 text-left">Aktivitas</th>
-                        <th class="p-3 text-left">Modul</th>
-                        <th class="p-3 text-left">ID Data</th>
-                        <th class="p-3 text-left">Deskripsi</th>
-                        <th class="p-3 text-left">IP Address</th>
-                        <th class="p-3 text-left">Waktu</th>
-                        <th class="p-3 text-left">Detail Perubahan</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    @forelse ($auditLogs as $index => $log)
-
-                        <tr class="border-t border-zinc-200 dark:border-zinc-700">
-
-                            <td class="p-3">
-                                {{ $auditLogs->firstItem() + $index }}
-                            </td>
-
-                            <td class="p-3">
-                                {{ $log->user?->name ?? 'User tidak ditemukan' }}
-                            </td>
-
-                            <td class="p-3">
-                                @if ($log->action === 'create')
-                                    <span class="rounded bg-green-100 px-2 py-1 text-green-700">
-                                        Create
-                                    </span>
-                                @elseif ($log->action === 'update')
-                                    <span class="rounded bg-blue-100 px-2 py-1 text-blue-700">
-                                        Update
-                                    </span>
-                                @elseif ($log->action === 'delete')
-                                    <span class="rounded bg-red-100 px-2 py-1 text-red-700">
-                                        Delete
-                                    </span>
-                                @else
-                                    {{ ucfirst($log->action) }}
-                                @endif
-                            </td>
-
-                            <td class="p-3">
-                                {{ ucfirst(str_replace('_', ' ', $log->module)) }}
-                            </td>
-
-                            <td class="p-3">
-                                {{ $log->record_id ?? '-' }}
-                            </td>
-
-                            <td class="p-3">
-                                {{ $log->description ?? '-' }}
-                            </td>
-
-                            <td class="p-3">
-                                {{ $log->ip_address ?? '-' }}
-                            </td>
-
-                            <td class="p-3 whitespace-nowrap">
-                                {{ $log->created_at?->format('d-m-Y H:i:s') }}
-                            </td>
-
-                            <td class="p-3">
-                                <details class="min-w-48">
-
-                                    <summary class="cursor-pointer font-medium text-blue-600 hover:text-blue-800">
-                                        Lihat Detail
-                                    </summary>
-
-                                    <div class="mt-3 space-y-3">
-
-                                        <div>
-                                            <p class="mb-1 font-semibold">
-                                                Data Sebelum
-                                            </p>
-
-                                            <pre class="overflow-x-auto rounded-lg bg-zinc-100 p-3 text-xs dark:bg-zinc-800">{{ json_encode($log->old_values, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) ?: '-' }}</pre>
-                                        </div>
-
-                                        <div>
-                                            <p class="mb-1 font-semibold">
-                                                Data Sesudah
-                                            </p>
-
-                                            <pre class="overflow-x-auto rounded-lg bg-zinc-100 p-3 text-xs dark:bg-zinc-800">{{ json_encode($log->new_values, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) ?: '-' }}</pre>
-                                        </div>
-
-                                    </div>
-
-                                </details>
-                            </td>
-
-                        </tr>
-
-                    @empty
-
+                    <thead class="bg-zinc-800 text-xs uppercase tracking-wider text-amber-400">
                         <tr>
-                            <td colspan="9" class="p-6 text-center text-zinc-500">
-                                Belum ada riwayat aktivitas yang tercatat.
-                            </td>
+                            <th class="px-6 py-4">No.</th>
+                            <th class="px-6 py-4">Admin</th>
+                            <th class="px-6 py-4">Aktivitas</th>
+                            <th class="px-6 py-4">Modul</th>
+                            <th class="px-6 py-4">ID Data</th>
+                            <th class="px-6 py-4">Deskripsi</th>
+                            <th class="px-6 py-4">IP Address</th>
+                            <th class="px-6 py-4">Waktu</th>
+                            <th class="px-6 py-4">Detail Perubahan</th>
                         </tr>
+                    </thead>
 
-                    @endforelse
+                    <tbody class="divide-y divide-zinc-800">
 
-                </tbody>
+                        @forelse ($auditLogs as $index => $log)
 
-            </table>
+                            <tr class="align-top transition hover:bg-zinc-800/70">
 
-            <div class="border-t border-zinc-200 p-4 dark:border-zinc-700">
+                                <td class="px-6 py-4 text-zinc-300">
+                                    {{ $auditLogs->firstItem() + $index }}
+                                </td>
+
+                                <td class="px-6 py-4 font-medium text-white">
+                                    {{ $log->user?->name ?? 'User tidak ditemukan' }}
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    @if ($log->action === 'create')
+                                        <span class="rounded-full border border-green-500/20 bg-green-500/10 px-3 py-1 text-xs font-medium text-green-400">
+                                            Create
+                                        </span>
+                                    @elseif ($log->action === 'update')
+                                        <span class="rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-400">
+                                            Update
+                                        </span>
+                                    @elseif ($log->action === 'delete')
+                                        <span class="rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 text-xs font-medium text-red-400">
+                                            Delete
+                                        </span>
+                                    @else
+                                        <span class="text-zinc-300">{{ ucfirst($log->action) }}</span>
+                                    @endif
+                                </td>
+
+                                <td class="px-6 py-4 text-zinc-300">
+                                    {{ ucfirst(str_replace('_', ' ', $log->module)) }}
+                                </td>
+
+                                <td class="px-6 py-4 text-zinc-300">
+                                    {{ $log->record_id ?? '-' }}
+                                </td>
+
+                                <td class="px-6 py-4 text-zinc-300">
+                                    {{ $log->description ?? '-' }}
+                                </td>
+
+                                <td class="px-6 py-4 text-zinc-300">
+                                    {{ $log->ip_address ?? '-' }}
+                                </td>
+
+                                <td class="whitespace-nowrap px-6 py-4 text-zinc-300">
+                                    {{ $log->created_at?->format('d-m-Y H:i:s') }}
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    <details class="min-w-48">
+
+                                        <summary class="cursor-pointer font-medium text-amber-400 hover:text-amber-300">
+                                            Lihat Detail
+                                        </summary>
+
+                                        <div class="mt-3 space-y-3">
+
+                                            <div>
+                                                <p class="mb-1 text-xs font-semibold text-zinc-300">
+                                                    Data Sebelum
+                                                </p>
+
+                                                <pre class="overflow-x-auto rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-xs text-zinc-300">{{ json_encode($log->old_values, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) ?: '-' }}</pre>
+                                            </div>
+
+                                            <div>
+                                                <p class="mb-1 text-xs font-semibold text-zinc-300">
+                                                    Data Sesudah
+                                                </p>
+
+                                                <pre class="overflow-x-auto rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-xs text-zinc-300">{{ json_encode($log->new_values, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) ?: '-' }}</pre>
+                                            </div>
+
+                                        </div>
+
+                                    </details>
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+                                <td colspan="9" class="px-6 py-10 text-center text-zinc-500">
+                                    Belum ada riwayat aktivitas yang tercatat.
+                                </td>
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+            </div>
+
+            {{-- Pagination --}}
+            <div class="border-t border-zinc-700 p-4">
                 {{ $auditLogs->links() }}
             </div>
 
@@ -247,4 +237,3 @@
     </div>
 
 </x-layouts::app>
-    

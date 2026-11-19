@@ -5,7 +5,7 @@
     $nomor = 'grid h-8 w-8 place-items-center rounded-full bg-ink text-sm text-white';
 @endphp
 
-<x-public-layout title="Booking – Studio Fotografi">
+<x-public-layout title="Booking – LUMINA STUDIO">
 
     <section class="mx-auto max-w-6xl px-5 pb-12 pt-12 md:pt-20">
         <h1 class="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">

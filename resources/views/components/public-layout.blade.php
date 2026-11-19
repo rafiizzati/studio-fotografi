@@ -1,4 +1,4 @@
-@props(['title' => 'Studio Fotografi'])
+@props(['title' => 'Lumina Studio'])
 
 @php
     $nav = [
@@ -35,7 +35,7 @@
                     <circle cx="16" cy="16" r="5"/>
                     <path d="M16 3l5 9M27.2 9.5L17.8 11M27.2 22.5l-7.4-6M16 29l-5-9M4.8 22.5l9.4-1.5M4.8 9.5l7.4 6"/>
                 </svg>
-                <span class="font-display text-lg font-semibold leading-none">Studio Fotografi</span>
+                <span class="font-display text-lg font-semibold leading-none">Lumina Studio</span>
             </a>
 
             <button type="button" data-nav-toggle aria-controls="nav-menu" aria-expanded="false" aria-label="Buka menu"
@@ -68,7 +68,7 @@
     <footer class="mt-24 bg-ink text-white/80">
         <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
             <div>
-                <p class="font-display text-2xl font-semibold text-white">Studio Fotografi</p>
+                <p class="font-display text-2xl font-semibold text-white">Lumina Studio</p>
                 <p class="mt-3 max-w-xs text-sm leading-relaxed text-white/60">
                     Mengabadikan momen, menyimpan kenangan. Sesi foto dan sewa alat dalam satu tempat.
                 </p>
@@ -92,7 +92,7 @@
         </div>
 
         <div class="border-t border-white/10 px-5 py-5 text-center text-xs text-white/50">
-            © {{ date('Y') }} Studio Fotografi. All rights reserved.
+            © {{ date('Y') }} Lumina Studio. All rights reserved.
         </div>
     </footer>
 

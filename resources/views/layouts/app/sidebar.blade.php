@@ -1,204 +1,205 @@
-
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
-    <head>
-        @include('partials.head')
-    </head>
 
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        @php
-            $user = auth()->user();
+<head>
+    @include('partials.head')
+</head>
 
-            $dashboardRoute = $user?->isAdmin()
-                ? route('admin.dashboard')
-                : ($user?->isPhotographer()
-                    ? route('photographer.dashboard')
-                    : route('dashboard'));
-        @endphp
+<body class="min-h-screen bg-white dark:bg-zinc-800">
+    @php
+    $user = auth()->user();
 
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-            <flux:sidebar.header>
-                <x-app-logo
-                    :sidebar="true"
+    $dashboardRoute = $user?->isAdmin()
+    ? route('admin.dashboard')
+    : ($user?->isPhotographer()
+    ? route('photographer.dashboard')
+    : route('dashboard'));
+    @endphp
+
+    <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+        <flux:sidebar.header>
+            <x-app-logo
+                :sidebar="true"
+                :href="$dashboardRoute"
+                wire:navigate />
+
+            <flux:sidebar.collapse class="lg:hidden" />
+        </flux:sidebar.header>
+
+        <flux:sidebar.nav>
+            <flux:sidebar.group :heading="__('Platform')" class="grid">
+
+                {{-- Menu Dashboard --}}
+                <flux:sidebar.item
+                    icon="home"
                     :href="$dashboardRoute"
-                    wire:navigate
-                />
+                    :current="request()->routeIs('admin.dashboard', 'photographer.dashboard', 'dashboard')"
+                    wire:navigate>
+                    {{ __('Dashboard') }}
+                </flux:sidebar.item>
 
-                <flux:sidebar.collapse class="lg:hidden" />
-            </flux:sidebar.header>
+                {{-- Menu Khusus Admin --}}
+                @if ($user?->isAdmin())
 
-            <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-
-                    {{-- Menu Dashboard --}}
-                    <flux:sidebar.item
-                        icon="home"
-                        :href="$dashboardRoute"
-                        :current="request()->routeIs('admin.dashboard', 'photographer.dashboard', 'dashboard')"
-                        wire:navigate
-                    >
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
-
-                    {{-- Menu Khusus Admin --}}
-                    @if ($user?->isAdmin())
-
-                        <flux:sidebar.item
-                            icon="users"
-                            :href="route('admin.photographers.index')"
-                            :current="request()->routeIs('admin.photographers.*')"
-                            wire:navigate
-                        >
-                            Manajemen Fotografer
-                        </flux:sidebar.item>
-
-                        <flux:sidebar.item
-                            icon="wallet"
-                            :href="route('admin.commissions.index')"
-                            :current="request()->routeIs('admin.commissions.*')"
-                            wire:navigate
-                        >
-                            Manajemen Komisi
-                        </flux:sidebar.item>
-
-                        <flux:sidebar.item
-                            :href="route('admin.bank-accounts.index')"
-                            :current="request()->routeIs('admin.bank-accounts.*')"
-                            wire:navigate
-                        >
-                            Manajemen Rekening Bank
-                        </flux:sidebar.item>
-
-                        <flux:sidebar.item
-                            :href="route('admin.audit-logs.index')"
-                            :current="request()->routeIs('admin.audit-logs.*')"
-                            wire:navigate
-                        >
-                            Riwayat Audit Log
-                        </flux:sidebar.item>
-
-                    @endif
-
-                    {{-- Menu Khusus Fotografer --}}
-                    @if ($user?->isPhotographer())
-
-                        <flux:sidebar.item
-                            icon="wallet"
-                            :href="route('photographer.bank-accounts.index')"
-                            :current="request()->routeIs('photographer.bank-accounts.*')"
-                            wire:navigate
-                        >
-                            Rekening Bank Saya
-                        </flux:sidebar.item>
-
-                    @endif
-
-                </flux:sidebar.group>
-            </flux:sidebar.nav>
-
-            <flux:spacer />
-
-            <flux:sidebar.nav>
                 <flux:sidebar.item
-                    icon="folder-git-2"
-                    href="https://github.com/laravel/livewire-starter-kit"
-                    target="_blank"
-                >
-                    {{ __('Repository') }}
+                    icon="camera"
+                    :href="route('admin.services')"
+                    :current="request()->routeIs('admin.services')"
+                    wire:navigate>
+                    Manajemen Layanan
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
-                    icon="book-open-text"
-                    href="https://laravel.com/docs/starter-kits#livewire"
-                    target="_blank"
-                >
-                    {{ __('Documentation') }}
+                    icon="wrench-screwdriver"
+                    :href="route('admin.equipment')"
+                    :current="request()->routeIs('admin.equipment')"
+                    wire:navigate>
+                    Manajemen Peralatan
                 </flux:sidebar.item>
-            </flux:sidebar.nav>
 
-            <x-desktop-user-menu
-                class="hidden lg:block"
-                :name="$user->name"
-            />
-        </flux:sidebar>
+                <flux:sidebar.item
+                    icon="users"
+                    :href="route('admin.photographers.index')"
+                    :current="request()->routeIs('admin.photographers.*')"
+                    wire:navigate>
+                    Manajemen Fotografer
+                </flux:sidebar.item>
 
-        {{-- Mobile User Menu --}}
-        <flux:header class="lg:hidden">
-            <flux:sidebar.toggle
-                class="lg:hidden"
-                icon="bars-2"
-                inset="left"
-            />
+                <flux:sidebar.item
+                    icon="wallet"
+                    :href="route('admin.commissions.index')"
+                    :current="request()->routeIs('admin.commissions.*')"
+                    wire:navigate>
+                    Manajemen Komisi
+                </flux:sidebar.item>
 
-            <flux:spacer />
+                <flux:sidebar.item
+                    :href="route('admin.bank-accounts.index')"
+                    :current="request()->routeIs('admin.bank-accounts.*')"
+                    wire:navigate>
+                    Manajemen Rekening Bank
+                </flux:sidebar.item>
 
-            <flux:dropdown position="top" align="end">
-                <flux:profile
-                    :initials="$user->initials()"
-                    icon-trailing="chevron-down"
-                />
+                <flux:sidebar.item
+                    :href="route('admin.audit-logs.index')"
+                    :current="request()->routeIs('admin.audit-logs.*')"
+                    wire:navigate>
+                    Riwayat Audit Log
+                </flux:sidebar.item>
 
-                <flux:menu>
-                    <flux:menu.radio.group>
-                        <div class="p-0 text-sm font-normal">
-                            <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                                <flux:avatar
-                                    :name="$user->name"
-                                    :initials="$user->initials()"
-                                />
+                @endif
+                {{-- Menu Khusus Fotografer --}}
+                @if ($user?->isPhotographer())
 
-                                <div class="grid flex-1 text-start text-sm leading-tight">
-                                    <flux:heading class="truncate">
-                                        {{ $user->name }}
-                                    </flux:heading>
+                <flux:sidebar.item
+                    icon="wallet"
+                    :href="route('photographer.bank-accounts.index')"
+                    :current="request()->routeIs('photographer.bank-accounts.*')"
+                    wire:navigate>
+                    Rekening Bank Saya
+                </flux:sidebar.item>
 
-                                    <flux:text class="truncate">
-                                        {{ $user->email }}
-                                    </flux:text>
-                                </div>
+                @endif
+
+            </flux:sidebar.group>
+        </flux:sidebar.nav>
+
+        <flux:spacer />
+
+        <flux:sidebar.nav>
+            <flux:sidebar.item
+                icon="folder-git-2"
+                href="https://github.com/laravel/livewire-starter-kit"
+                target="_blank">
+                {{ __('Repository') }}
+            </flux:sidebar.item>
+
+            <flux:sidebar.item
+                icon="book-open-text"
+                href="https://laravel.com/docs/starter-kits#livewire"
+                target="_blank">
+                {{ __('Documentation') }}
+            </flux:sidebar.item>
+        </flux:sidebar.nav>
+
+        <x-desktop-user-menu
+            class="hidden lg:block"
+            :name="$user->name" />
+    </flux:sidebar>
+
+    {{-- Mobile User Menu --}}
+    <flux:header class="lg:hidden">
+        <flux:sidebar.toggle
+            class="lg:hidden"
+            icon="bars-2"
+            inset="left" />
+
+        <flux:spacer />
+
+        <flux:dropdown position="top" align="end">
+            <flux:profile
+                :initials="$user->initials()"
+                icon-trailing="chevron-down" />
+
+            <flux:menu>
+                <flux:menu.radio.group>
+                    <div class="p-0 text-sm font-normal">
+                        <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
+                            <flux:avatar
+                                :name="$user->name"
+                                :initials="$user->initials()" />
+
+                            <div class="grid flex-1 text-start text-sm leading-tight">
+                                <flux:heading class="truncate">
+                                    {{ $user->name }}
+                                </flux:heading>
+
+                                <flux:text class="truncate">
+                                    {{ $user->email }}
+                                </flux:text>
                             </div>
                         </div>
-                    </flux:menu.radio.group>
+                    </div>
+                </flux:menu.radio.group>
 
-                    <flux:menu.separator />
+                <flux:menu.separator />
 
-                    <flux:menu.radio.group>
-                        <flux:menu.item
-                            :href="route('profile.edit')"
-                            icon="cog"
-                            wire:navigate
-                        >
-                            {{ __('Settings') }}
-                        </flux:menu.item>
-                    </flux:menu.radio.group>
+                <flux:menu.radio.group>
+                    <flux:menu.item
+                        :href="route('profile.edit')"
+                        icon="cog"
+                        wire:navigate>
+                        {{ __('Settings') }}
+                    </flux:menu.item>
+                </flux:menu.radio.group>
 
-                    <flux:menu.separator />
+                <flux:menu.separator />
 
-                    <form method="POST" action="{{ route('logout') }}" class="w-full">
-                        @csrf
+                <form method="POST" action="{{ route('logout') }}" class="w-full">
+                    @csrf
 
-                        <flux:menu.item
-                            as="button"
-                            type="submit"
-                            icon="arrow-right-start-on-rectangle"
-                            class="w-full cursor-pointer"
-                            data-test="logout-button"
-                        >
-                            {{ __('Log out') }}
-                        </flux:menu.item>
-                    </form>
-                </flux:menu>
-            </flux:dropdown>
-        </flux:header>
+                    <flux:menu.item
+                        as="button"
+                        type="submit"
+                        icon="arrow-right-start-on-rectangle"
+                        class="w-full cursor-pointer"
+                        data-test="logout-button">
+                        {{ __('Log out') }}
+                    </flux:menu.item>
+                </form>
+            </flux:menu>
+        </flux:dropdown>
+    </flux:header>
 
-        {{ $slot }}
+    {{ $slot }}
 
-        @persist('toast')
-            <flux:toast.group>
-                <flux:toast />
-            </flux:toast.group>
-        @endpersist
+    @persist('toast')
+    <flux:toast.group>
+        <flux:toast />
+    </flux:toast.group>
+    @endpersist
 
-        @fluxScripts
-    </body>
+    @fluxScripts
+</body>
+
 </html>

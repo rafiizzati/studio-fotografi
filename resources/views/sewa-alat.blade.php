@@ -1,4 +1,4 @@
-<x-public-layout title="Sewa Alat – Studio Fotografi">
+<x-public-layout title="Sewa Alat – Lumina Studio">
 
     <section class="mx-auto grid max-w-6xl gap-8 px-5 pt-12 md:pt-20 lg:grid-cols-[1.2fr_1fr] lg:items-end">
         <div>

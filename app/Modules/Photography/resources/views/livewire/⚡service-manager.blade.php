@@ -110,81 +110,70 @@ new class extends Component
 };
 ?>
 
-<div class="space-y-8">
+<div class="space-y-6">
 
-    <!-- Judul Halaman -->
-    <div>
-        <h2 class="text-2xl font-bold text-[#493d30]">
-            Kelola Layanan Fotografi
-        </h2>
-
-        <p class="mt-2 text-sm text-[#817568]">
-            Tambahkan dan kelola informasi serta foto layanan fotografi.
-        </p>
-    </div>
-
-    <!-- Pesan Berhasil -->
+    {{-- Pesan berhasil --}}
     @if (session()->has('message'))
-        <div class="rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+        <div class="rounded-xl border border-green-700 bg-green-950/60 p-4 text-sm font-medium text-green-300">
             {{ session('message') }}
         </div>
     @endif
 
-    <!-- Form Layanan -->
+    {{-- Form layanan --}}
     <form wire:submit="save"
-          class="space-y-6 rounded-2xl border border-[#eee5d8] bg-white p-6 shadow-sm">
+          class="space-y-6 rounded-xl border border-zinc-700 bg-zinc-900 p-6 shadow-lg">
 
-        <div class="border-b border-[#eee5d8] pb-4">
-            <h3 class="text-lg font-bold text-[#493d30]">
+        <div class="border-b border-zinc-700 pb-4">
+            <h2 class="text-lg font-bold text-white">
                 {{ $editingId ? 'Edit Layanan' : 'Tambah Layanan Baru' }}
-            </h3>
+            </h2>
 
-            <p class="mt-1 text-sm text-[#817568]">
+            <p class="mt-1 text-sm text-zinc-400">
                 Lengkapi informasi layanan fotografi di bawah ini.
             </p>
         </div>
 
-        <!-- Nama Layanan -->
+        {{-- Nama --}}
         <div>
-            <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
                 Nama Layanan
             </label>
 
             <input
                 type="text"
                 wire:model="name"
-                class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] placeholder:text-[#a99b89] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                 placeholder="Contoh: Foto Wedding"
             >
 
             @error('name')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
         </div>
 
-        <!-- Deskripsi -->
+        {{-- Deskripsi --}}
         <div>
-            <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
                 Deskripsi
             </label>
 
             <textarea
                 wire:model="description"
                 rows="4"
-                class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] placeholder:text-[#a99b89] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                 placeholder="Jelaskan layanan fotografi..."
             ></textarea>
 
             @error('description')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
         </div>
 
-        <!-- Harga dan Durasi -->
+        {{-- Harga dan durasi --}}
         <div class="grid gap-5 md:grid-cols-2">
 
             <div>
-                <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+                <label class="mb-2 block text-sm font-medium text-zinc-300">
                     Harga (Rp)
                 </label>
 
@@ -192,17 +181,17 @@ new class extends Component
                     type="number"
                     wire:model="price"
                     min="0"
-                    class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] placeholder:text-[#a99b89] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20"
+                    class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                     placeholder="1500000"
                 >
 
                 @error('price')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+                <label class="mb-2 block text-sm font-medium text-zinc-300">
                     Durasi (Jam)
                 </label>
 
@@ -210,19 +199,19 @@ new class extends Component
                     type="number"
                     wire:model="duration_hours"
                     min="1"
-                    class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20"
+                    class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                 >
 
                 @error('duration_hours')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
         </div>
 
-        <!-- Upload Foto -->
+        {{-- Foto --}}
         <div>
-            <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
                 Foto Layanan
             </label>
 
@@ -230,58 +219,53 @@ new class extends Component
                 type="file"
                 wire:model="image"
                 accept="image/jpeg,image/png,image/webp"
-                class="w-full rounded-lg border border-[#e5dac9] bg-[#faf8f3] p-3 text-sm text-[#493d30] file:mr-4 file:rounded-lg file:border-0 file:bg-[#a4864f] file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-[#896b39]"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-sm text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-amber-500 file:px-4 file:py-2 file:font-semibold file:text-zinc-950 hover:file:bg-amber-400"
             >
 
-            <p class="mt-2 text-xs text-[#817568]">
+            <p class="mt-2 text-xs text-zinc-500">
                 Format gambar JPG, PNG, atau WebP. Maksimal 2 MB.
             </p>
 
             @error('image')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
 
-            <!-- Loading Upload -->
-            <div wire:loading wire:target="image"
-                 class="mt-2 text-sm text-[#a4864f]">
+            <div wire:loading wire:target="image" class="mt-2 text-sm text-amber-400">
                 Mengunggah foto...
             </div>
 
-            <!-- Preview Foto Baru -->
             @if ($image)
                 <div class="mt-4">
-                    <p class="mb-2 text-sm font-semibold text-[#493d30]">
+                    <p class="mb-2 text-sm font-medium text-zinc-300">
                         Preview Foto Baru
                     </p>
 
                     <img
                         src="{{ $image->temporaryUrl() }}"
-                        class="h-48 w-full rounded-xl border border-[#eee5d8] object-cover md:w-80"
+                        class="h-48 w-full rounded-xl border border-zinc-700 object-cover md:w-80"
                     >
                 </div>
-
-            <!-- Foto Saat Ini -->
             @elseif ($currentImage)
                 <div class="mt-4">
-                    <p class="mb-2 text-sm font-semibold text-[#493d30]">
+                    <p class="mb-2 text-sm font-medium text-zinc-300">
                         Foto Saat Ini
                     </p>
 
                     <img
                         src="{{ asset('storage/' . $currentImage) }}"
-                        class="h-48 w-full rounded-xl border border-[#eee5d8] object-cover md:w-80"
+                        class="h-48 w-full rounded-xl border border-zinc-700 object-cover md:w-80"
                     >
                 </div>
             @endif
         </div>
 
-        <!-- Tombol -->
-        <div class="flex flex-wrap gap-3 border-t border-[#eee5d8] pt-5">
+        {{-- Tombol --}}
+        <div class="flex flex-wrap gap-3 border-t border-zinc-700 pt-5">
 
             <button
                 type="submit"
                 wire:loading.attr="disabled"
-                class="rounded-lg bg-[#a4864f] px-6 py-3 font-semibold text-white transition hover:bg-[#896b39] disabled:opacity-50"
+                class="rounded-lg bg-amber-500 px-6 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-amber-400 disabled:opacity-50"
             >
                 <span wire:loading.remove wire:target="save">
                     {{ $editingId ? 'Simpan Perubahan' : 'Tambah Layanan' }}
@@ -296,7 +280,7 @@ new class extends Component
                 <button
                     type="button"
                     wire:click="cancelEdit"
-                    class="rounded-lg border border-[#d8cbb7] bg-white px-6 py-3 font-semibold text-[#6f6253] transition hover:bg-[#faf8f3]"
+                    class="rounded-lg border border-zinc-700 px-6 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-800"
                 >
                     Batal
                 </button>
@@ -305,15 +289,15 @@ new class extends Component
         </div>
     </form>
 
-    <!-- Daftar Layanan -->
-    <div class="overflow-hidden rounded-2xl border border-[#eee5d8] bg-white shadow-sm">
+    {{-- Daftar layanan --}}
+    <div class="overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-lg">
 
-        <div class="border-b border-[#eee5d8] bg-[#faf8f3] p-5">
-            <h3 class="text-lg font-bold text-[#493d30]">
+        <div class="border-b border-zinc-700 p-6">
+            <h2 class="text-lg font-bold text-white">
                 Daftar Layanan
-            </h3>
+            </h2>
 
-            <p class="mt-1 text-sm text-[#817568]">
+            <p class="mt-1 text-sm text-zinc-400">
                 Daftar seluruh layanan fotografi yang tersedia.
             </p>
         </div>
@@ -321,24 +305,23 @@ new class extends Component
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
 
-                <thead class="bg-[#f5efe4] text-[#6f6253]">
+                <thead class="bg-zinc-800 text-xs uppercase tracking-wider text-amber-400">
                     <tr>
-                        <th class="px-5 py-4 font-semibold">Foto</th>
-                        <th class="px-5 py-4 font-semibold">Nama</th>
-                        <th class="px-5 py-4 font-semibold">Harga</th>
-                        <th class="px-5 py-4 font-semibold">Durasi</th>
-                        <th class="px-5 py-4 font-semibold">Status</th>
-                        <th class="px-5 py-4 font-semibold">Aksi</th>
+                        <th class="px-6 py-4">Foto</th>
+                        <th class="px-6 py-4">Nama</th>
+                        <th class="px-6 py-4">Harga</th>
+                        <th class="px-6 py-4">Durasi</th>
+                        <th class="px-6 py-4">Status</th>
+                        <th class="px-6 py-4">Aksi</th>
                     </tr>
                 </thead>
 
-                <tbody class="text-[#493d30]">
+                <tbody class="divide-y divide-zinc-800">
 
                     @forelse ($services as $service)
-                        <tr class="border-t border-[#eee5d8] transition hover:bg-[#faf8f3]">
+                        <tr class="transition hover:bg-zinc-800/70">
 
-                            <!-- Foto -->
-                            <td class="px-5 py-4">
+                            <td class="px-6 py-4">
                                 @if ($service->image)
                                     <img
                                         src="{{ asset('storage/' . $service->image) }}"
@@ -346,50 +329,44 @@ new class extends Component
                                         alt="{{ $service->name }}"
                                     >
                                 @else
-                                    <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-[#f5efe4] text-xs text-[#a4864f]">
+                                    <div class="flex h-16 w-24 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 text-xs text-zinc-500">
                                         Belum ada foto
                                     </div>
                                 @endif
                             </td>
 
-                            <!-- Nama -->
-                            <td class="px-5 py-4 font-semibold">
+                            <td class="px-6 py-4 font-medium text-white">
                                 {{ $service->name }}
                             </td>
 
-                            <!-- Harga -->
-                            <td class="px-5 py-4 whitespace-nowrap">
+                            <td class="whitespace-nowrap px-6 py-4 text-zinc-300">
                                 Rp {{ number_format($service->price, 0, ',', '.') }}
                             </td>
 
-                            <!-- Durasi -->
-                            <td class="px-5 py-4 whitespace-nowrap">
+                            <td class="whitespace-nowrap px-6 py-4 text-zinc-300">
                                 {{ $service->duration_hours }} jam
                             </td>
 
-                            <!-- Status -->
-                            <td class="px-5 py-4">
-                                <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                            <td class="px-6 py-4">
+                                <span class="rounded-full border border-green-500/20 bg-green-500/10 px-3 py-1 text-xs font-medium text-green-400">
                                     {{ $service->status }}
                                 </span>
                             </td>
 
-                            <!-- Aksi -->
-                            <td class="px-5 py-4">
+                            <td class="px-6 py-4">
                                 <button
                                     type="button"
                                     wire:click="edit({{ $service->id }})"
-                                    class="rounded-lg bg-[#f0e8d9] px-4 py-2 font-semibold text-[#947440] transition hover:bg-[#e8dcc8]"
+                                    class="rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-400 transition hover:bg-amber-500/20"
                                 >
                                     Edit
                                 </button>
                             </td>
 
                         </tr>
-
                     @empty
                         <tr>
-                            <td colspan="6" class="px-5 py-8 text-center text-[#817568]">
+                            <td colspan="6" class="px-6 py-10 text-center text-zinc-500">
                                 Belum ada layanan fotografi.
                             </td>
                         </tr>

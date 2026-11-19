@@ -12,7 +12,7 @@
         </h1>
 
         <p class="mt-2 text-sm text-zinc-400">
-            Selamat datang di dashboard fotografer Studio Fotografi.
+            Selamat datang di dashboard fotografer Lumina Studio.
         </p>
     </div>
 

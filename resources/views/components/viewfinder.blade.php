@@ -17,7 +17,7 @@
         aria-label="Foto hasil sesi studio">
 
     @if ($foto)
-        <img src="{{ asset($foto) }}" alt="Contoh hasil foto Studio Fotografi"
+        <img src="{{ asset($foto) }}" alt="Contoh hasil foto Lumina Studio"
              class="absolute inset-0 h-full w-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/70" aria-hidden="true"></div>
     @else

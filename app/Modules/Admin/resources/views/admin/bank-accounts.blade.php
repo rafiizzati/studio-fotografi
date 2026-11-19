@@ -1,25 +1,28 @@
-
 <x-layouts::app :title="__('Manajemen Rekening Bank Fotografer')">
 
     <div class="flex flex-col gap-6">
 
+        {{-- Judul halaman --}}
         <div>
-            <h1 class="text-2xl font-bold">
+            <h1 class="text-2xl font-bold text-white">
                 Manajemen Rekening Bank Fotografer
             </h1>
-            <p class="text-sm text-zinc-500">
+
+            <p class="mt-1 text-sm text-zinc-400">
                 Kelola dan verifikasi rekening bank milik fotografer.
             </p>
         </div>
 
+        {{-- Notifikasi sukses --}}
         @if (session('success'))
-            <div class="rounded-lg bg-green-100 p-4 text-green-800">
+            <div class="rounded-xl border border-green-700 bg-green-950/60 p-4 text-sm font-medium text-green-300">
                 {{ session('success') }}
             </div>
         @endif
 
+        {{-- Notifikasi error --}}
         @if ($errors->any())
-            <div class="rounded-lg bg-red-100 p-4 text-red-800">
+            <div class="rounded-xl border border-red-700 bg-red-950/60 p-4 text-sm text-red-300">
                 <ul class="list-inside list-disc">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -28,153 +31,161 @@
             </div>
         @endif
 
-        <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
+        {{-- Tabel rekening --}}
+        <div class="overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-lg">
 
-            <table class="w-full text-sm">
+            <div class="border-b border-zinc-700 p-6">
+                <h2 class="text-lg font-bold text-white">
+                    Daftar Rekening Bank
+                </h2>
 
-                <thead class="bg-zinc-100 dark:bg-zinc-800">
-                    <tr>
-                        <th class="p-3 text-left">Fotografer</th>
-                        <th class="p-3 text-left">Bank</th>
-                        <th class="p-3 text-left">Pemilik Rekening</th>
-                        <th class="p-3 text-left">Nomor Rekening</th>
-                        <th class="p-3 text-left">Status</th>
-                        <th class="p-3 text-left">Tindakan</th>
-                    </tr>
-                </thead>
+                <p class="mt-1 text-sm text-zinc-400">
+                    Nomor rekening disamarkan, hanya empat digit terakhir yang terlihat.
+                </p>
+            </div>
 
-                <tbody>
-                    @forelse ($bankAccounts as $bankAccount)
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
 
-                        <tr class="border-t border-zinc-200 dark:border-zinc-700">
+                    <thead class="bg-zinc-800 text-xs uppercase tracking-wider text-amber-400">
+                        <tr>
+                            <th class="px-6 py-4">Fotografer</th>
+                            <th class="px-6 py-4">Bank</th>
+                            <th class="px-6 py-4">Pemilik Rekening</th>
+                            <th class="px-6 py-4">Nomor Rekening</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Tindakan</th>
+                        </tr>
+                    </thead>
 
-                            <td class="p-3">
-                                {{ $bankAccount->photographer->name ?? '-' }}
-                            </td>
+                    <tbody class="divide-y divide-zinc-800">
+                        @forelse ($bankAccounts as $bankAccount)
 
-                            <td class="p-3">
-                                {{ $bankAccount->bank_name }}
-                            </td>
+                            <tr class="align-top transition hover:bg-zinc-800/70">
 
-                            <td class="p-3">
-                                {{ $bankAccount->account_holder }}
-                            </td>
+                                <td class="px-6 py-4 font-medium text-white">
+                                    {{ $bankAccount->photographer->name ?? '-' }}
+                                </td>
 
-                            <td class="p-3">
-                                {{ \Illuminate\Support\Str::mask($bankAccount->account_number, '*', 0, -4) }}
-                            </td>
+                                <td class="px-6 py-4 text-zinc-300">
+                                    {{ $bankAccount->bank_name }}
+                                </td>
 
-                            <td class="p-3">
-                                @if ($bankAccount->verification_status === 'verified')
-                                    <span class="rounded bg-green-100 px-2 py-1 text-green-700">
-                                        Terverifikasi
-                                    </span>
-                                @elseif ($bankAccount->verification_status === 'rejected')
-                                    <span class="rounded bg-red-100 px-2 py-1 text-red-700">
-                                        Ditolak
-                                    </span>
-                                @else
-                                    <span class="rounded bg-yellow-100 px-2 py-1 text-yellow-700">
-                                        Menunggu
-                                    </span>
-                                @endif
-                            </td>
+                                <td class="px-6 py-4 text-zinc-300">
+                                    {{ $bankAccount->account_holder }}
+                                </td>
 
-                            <td class="p-3">
+                                <td class="px-6 py-4 text-zinc-300">
+                                    {{ \Illuminate\Support\Str::mask($bankAccount->account_number, '*', 0, -4) }}
+                                </td>
 
-                                @if ($bankAccount->verification_status === 'pending')
+                                <td class="px-6 py-4">
+                                    @if ($bankAccount->verification_status === 'verified')
+                                        <span class="rounded-full border border-green-500/20 bg-green-500/10 px-3 py-1 text-xs font-medium text-green-400">
+                                            Terverifikasi
+                                        </span>
+                                    @elseif ($bankAccount->verification_status === 'rejected')
+                                        <span class="rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 text-xs font-medium text-red-400">
+                                            Ditolak
+                                        </span>
+                                    @else
+                                        <span class="rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-400">
+                                            Menunggu
+                                        </span>
+                                    @endif
+                                </td>
 
-                                    <div class="flex flex-col gap-2">
+                                <td class="px-6 py-4">
 
-                                        <form
-                                            action="{{ route('admin.bank-accounts.verify', $bankAccount) }}"
-                                            method="POST"
-                                        >
-                                            @csrf
-                                            @method('PATCH')
+                                    @if ($bankAccount->verification_status === 'pending')
 
-                                            <input
-                                                type="hidden"
-                                                name="verification_status"
-                                                value="verified"
+                                        <div class="flex min-w-56 flex-col gap-3">
+
+                                            {{-- Verifikasi --}}
+                                            <form
+                                                action="{{ route('admin.bank-accounts.verify', $bankAccount) }}"
+                                                method="POST"
                                             >
+                                                @csrf
+                                                @method('PATCH')
 
-                                            <button
-                                                type="submit"
-                                                class="rounded-lg bg-green-600 px-3 py-2 text-white hover:bg-green-700"
+                                                <input type="hidden" name="verification_status" value="verified">
+
+                                                <button
+                                                    type="submit"
+                                                    class="w-full rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-green-500"
+                                                >
+                                                    Verifikasi
+                                                </button>
+                                            </form>
+
+                                            {{-- Tolak --}}
+                                            <form
+                                                action="{{ route('admin.bank-accounts.verify', $bankAccount) }}"
+                                                method="POST"
+                                                class="flex flex-col gap-2"
                                             >
-                                                Verifikasi
-                                            </button>
-                                        </form>
+                                                @csrf
+                                                @method('PATCH')
 
-                                        <form
-                                            action="{{ route('admin.bank-accounts.verify', $bankAccount) }}"
-                                            method="POST"
-                                            class="flex flex-col gap-2"
-                                        >
-                                            @csrf
-                                            @method('PATCH')
+                                                <input type="hidden" name="verification_status" value="rejected">
 
-                                            <input
-                                                type="hidden"
-                                                name="verification_status"
-                                                value="rejected"
-                                            >
+                                                <textarea
+                                                    name="rejection_reason"
+                                                    placeholder="Alasan penolakan"
+                                                    required
+                                                    rows="2"
+                                                    class="w-full rounded-lg border border-zinc-700 bg-zinc-800 p-2 text-sm text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                                                ></textarea>
 
-                                            <textarea
-                                                name="rejection_reason"
-                                                placeholder="Alasan penolakan"
-                                                required
-                                                class="w-full rounded-lg border border-zinc-300 p-2 text-zinc-900"
-                                            ></textarea>
+                                                <button
+                                                    type="submit"
+                                                    class="w-full rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-red-500"
+                                                >
+                                                    Tolak
+                                                </button>
+                                            </form>
 
-                                            <button
-                                                type="submit"
-                                                class="rounded-lg bg-red-600 px-3 py-2 text-white hover:bg-red-700"
-                                            >
-                                                Tolak
-                                            </button>
-                                        </form>
+                                        </div>
 
-                                    </div>
+                                    @else
 
-                                @else
+                                        <div class="text-xs text-zinc-400">
+                                            {{ $bankAccount->verified_at?->format('d-m-Y H:i') ?? '-' }}
+                                            <br>
+                                            Oleh: {{ $bankAccount->verifier->name ?? '-' }}
+                                        </div>
 
-                                    <div class="text-xs text-zinc-500">
-                                        {{ $bankAccount->verified_at?->format('d-m-Y H:i') ?? '-' }}
-                                        <br>
-                                        Oleh: {{ $bankAccount->verifier->name ?? '-' }}
-                                    </div>
+                                        @if ($bankAccount->rejection_reason)
+                                            <p class="mt-2 text-xs text-red-400">
+                                                Alasan: {{ $bankAccount->rejection_reason }}
+                                            </p>
+                                        @endif
 
-                                    @if ($bankAccount->rejection_reason)
-                                        <p class="mt-2 text-red-600">
-                                            Alasan: {{ $bankAccount->rejection_reason }}
-                                        </p>
                                     @endif
 
-                                @endif
+                                </td>
 
-                            </td>
+                            </tr>
 
-                        </tr>
+                        @empty
 
-                    @empty
+                            <tr>
+                                <td colspan="6" class="px-6 py-10 text-center text-zinc-500">
+                                    Belum ada rekening bank fotografer.
+                                </td>
+                            </tr>
 
-                        <tr>
-                            <td colspan="6" class="p-6 text-center text-zinc-500">
-                                Belum ada rekening bank fotografer.
-                            </td>
-                        </tr>
+                        @endforelse
+                    </tbody>
 
-                    @endforelse
-                </tbody>
+                </table>
+            </div>
 
-            </table>
+            <div class="border-t border-zinc-700 p-4">
+                {{ $bankAccounts->links() }}
+            </div>
 
-        </div>
-
-        <div>
-            {{ $bankAccounts->links() }}
         </div>
 
     </div>

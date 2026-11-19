@@ -1,5 +1,5 @@
 
-<x-layouts.admin title="Dashboard Admin">
+<x-layouts::app :title="__('Dashboard Admin')">
 
     <div class="space-y-8">
 
@@ -325,4 +325,4 @@
 
     </div>
 
-</x-layouts.admin>
+</x-layouts::app>

@@ -1,4 +1,4 @@
-<x-public-layout title="Pesanan dibuat – Studio Fotografi">
+<x-public-layout title="Pesanan dibuat – Lumina Studio">
 
     <section class="mx-auto max-w-xl px-5 pb-6 pt-12 md:pt-20">
         <div class="text-center">

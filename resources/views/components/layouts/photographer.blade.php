@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
 
-    <title>{{ $title }} | Studio Fotografi</title>
+    <title>{{ $title }} | Lumina Studio</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -28,7 +28,7 @@
                 href="{{ route('photographer.dashboard') }}"
                 class="text-xl font-bold text-amber-400 transition hover:text-amber-300"
             >
-                Studio Fotografi
+                Lumina Studio
             </a>
 
             {{-- Navigasi --}}

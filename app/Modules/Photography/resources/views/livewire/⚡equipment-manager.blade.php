@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Models\Equipment;
@@ -119,124 +118,121 @@ new class extends Component
 };
 ?>
 
-<div class="space-y-8">
+<div class="space-y-6">
 
-    <div>
-        <h2 class="text-2xl font-bold text-[#493d30]">
-            Kelola Peralatan Fotografi
-        </h2>
-
-        <p class="mt-2 text-sm text-[#817568]">
-            Tambahkan dan kelola informasi, stok, harga sewa, serta foto peralatan.
-        </p>
-    </div>
-
+    {{-- Pesan berhasil --}}
     @if (session()->has('message'))
-        <div class="rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-            {{ session('message') }}
-        </div>
+    <div class="rounded-xl border border-green-700 bg-green-950/60 p-4 text-sm font-medium text-green-300">
+        {{ session('message') }}
+    </div>
     @endif
 
+    {{-- Form peralatan --}}
     <form wire:submit="save"
-          class="space-y-6 rounded-2xl border border-[#eee5d8] bg-white p-6 shadow-sm">
+        class="space-y-6 rounded-xl border border-zinc-700 bg-zinc-900 p-6 shadow-lg">
 
-        <div class="border-b border-[#eee5d8] pb-4">
-            <h3 class="text-lg font-bold text-[#493d30]">
+        <div class="border-b border-zinc-700 pb-4">
+            <h2 class="text-lg font-bold text-white">
                 {{ $editingId ? 'Edit Peralatan' : 'Tambah Peralatan Baru' }}
-            </h3>
+            </h2>
 
-            <p class="mt-1 text-sm text-[#817568]">
+            <p class="mt-1 text-sm text-zinc-400">
                 Lengkapi informasi peralatan fotografi di bawah ini.
             </p>
         </div>
 
+        {{-- Nama --}}
         <div>
-            <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
                 Nama Peralatan
             </label>
 
             <input type="text"
-                   wire:model="name"
-                   class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20"
-                   placeholder="Contoh: Canon EOS R6">
+                wire:model="name"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                placeholder="Contoh: Canon EOS R6">
 
             @error('name')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
         </div>
 
+        {{-- Merek --}}
         <div>
-            <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
                 Merek
             </label>
 
             <input type="text"
-                   wire:model="brand"
-                   class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20"
-                   placeholder="Contoh: Canon">
+                wire:model="brand"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                placeholder="Contoh: Canon">
 
             @error('brand')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
         </div>
 
+        {{-- Spesifikasi --}}
         <div>
-            <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
                 Spesifikasi
             </label>
 
             <textarea wire:model="specification"
-                      rows="4"
-                      class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20"
-                      placeholder="Jelaskan spesifikasi peralatan..."></textarea>
+                rows="4"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                placeholder="Jelaskan spesifikasi peralatan..."></textarea>
 
             @error('specification')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
         </div>
 
+        {{-- Harga dan stok --}}
         <div class="grid gap-5 md:grid-cols-2">
 
             <div>
-                <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+                <label class="mb-2 block text-sm font-medium text-zinc-300">
                     Harga Sewa per Hari (Rp)
                 </label>
 
                 <input type="number"
-                       wire:model="rental_price_per_day"
-                       min="0"
-                       class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20"
-                       placeholder="150000">
+                    wire:model="rental_price_per_day"
+                    min="0"
+                    class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                    placeholder="150000">
 
                 @error('rental_price_per_day')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+                <label class="mb-2 block text-sm font-medium text-zinc-300">
                     Jumlah Stok
                 </label>
 
                 <input type="number"
-                       wire:model="stock"
-                       min="0"
-                       class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20">
+                    wire:model="stock"
+                    min="0"
+                    class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20">
 
                 @error('stock')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
         </div>
 
+        {{-- Kondisi --}}
         <div>
-            <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
                 Kondisi Peralatan
             </label>
 
             <select wire:model="condition"
-                    class="w-full rounded-lg border border-[#e5dac9] bg-white px-4 py-3 text-[#493d30] focus:border-[#a4864f] focus:outline-none focus:ring-2 focus:ring-[#a4864f]/20">
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20">
 
                 <option value="good">Baik</option>
                 <option value="fair">Cukup Baik</option>
@@ -245,59 +241,60 @@ new class extends Component
             </select>
 
             @error('condition')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
         </div>
 
+        {{-- Foto --}}
         <div>
-            <label class="mb-2 block text-sm font-semibold text-[#493d30]">
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
                 Foto Peralatan
             </label>
 
             <input type="file"
-                   wire:model="image"
-                   accept="image/jpeg,image/png,image/webp"
-                   class="w-full rounded-lg border border-[#e5dac9] bg-[#faf8f3] p-3 text-sm text-[#493d30] file:mr-4 file:rounded-lg file:border-0 file:bg-[#a4864f] file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-[#896b39]">
+                wire:model="image"
+                accept="image/jpeg,image/png,image/webp"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-sm text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-amber-500 file:px-4 file:py-2 file:font-semibold file:text-zinc-950 hover:file:bg-amber-400">
 
-            <p class="mt-2 text-xs text-[#817568]">
+            <p class="mt-2 text-xs text-zinc-500">
                 Format JPG, PNG, atau WebP. Maksimal 2 MB.
             </p>
 
             @error('image')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
 
-            <div wire:loading wire:target="image"
-                 class="mt-2 text-sm text-[#a4864f]">
+            <div wire:loading wire:target="image" class="mt-2 text-sm text-amber-400">
                 Mengunggah foto...
             </div>
 
             @if ($image)
-                <div class="mt-4">
-                    <p class="mb-2 text-sm font-semibold text-[#493d30]">
-                        Preview Foto Baru
-                    </p>
+            <div class="mt-4">
+                <p class="mb-2 text-sm font-medium text-zinc-300">
+                    Preview Foto Baru
+                </p>
 
-                    <img src="{{ $image->temporaryUrl() }}"
-                         class="h-48 w-full rounded-xl border border-[#eee5d8] object-cover md:w-80">
-                </div>
+                <img src="{{ $image->temporaryUrl() }}"
+                    class="h-48 w-full rounded-xl border border-zinc-700 object-cover md:w-80">
+            </div>
             @elseif ($currentImage)
-                <div class="mt-4">
-                    <p class="mb-2 text-sm font-semibold text-[#493d30]">
-                        Foto Saat Ini
-                    </p>
+            <div class="mt-4">
+                <p class="mb-2 text-sm font-medium text-zinc-300">
+                    Foto Saat Ini
+                </p>
 
-                    <img src="{{ asset('storage/' . $currentImage) }}"
-                         class="h-48 w-full rounded-xl border border-[#eee5d8] object-cover md:w-80">
-                </div>
+                <img src="{{ asset('storage/' . $currentImage) }}"
+                    class="h-48 w-full rounded-xl border border-zinc-700 object-cover md:w-80">
+            </div>
             @endif
         </div>
 
-        <div class="flex flex-wrap gap-3 border-t border-[#eee5d8] pt-5">
+        {{-- Tombol --}}
+        <div class="flex flex-wrap gap-3 border-t border-zinc-700 pt-5">
 
             <button type="submit"
-                    wire:loading.attr="disabled"
-                    class="rounded-lg bg-[#a4864f] px-6 py-3 font-semibold text-white transition hover:bg-[#896b39] disabled:opacity-50">
+                wire:loading.attr="disabled"
+                class="rounded-lg bg-amber-500 px-6 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-amber-400 disabled:opacity-50">
 
                 <span wire:loading.remove wire:target="save">
                     {{ $editingId ? 'Simpan Perubahan' : 'Tambah Peralatan' }}
@@ -309,24 +306,25 @@ new class extends Component
             </button>
 
             @if ($editingId)
-                <button type="button"
-                        wire:click="cancelEdit"
-                        class="rounded-lg border border-[#d8cbb7] bg-white px-6 py-3 font-semibold text-[#6f6253] transition hover:bg-[#faf8f3]">
-                    Batal
-                </button>
+            <button type="button"
+                wire:click="cancelEdit"
+                class="rounded-lg border border-zinc-700 px-6 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-800">
+                Batal
+            </button>
             @endif
 
         </div>
     </form>
 
-    <div class="overflow-hidden rounded-2xl border border-[#eee5d8] bg-white shadow-sm">
+    {{-- Daftar peralatan --}}
+    <div class="overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-lg">
 
-        <div class="border-b border-[#eee5d8] bg-[#faf8f3] p-5">
-            <h3 class="text-lg font-bold text-[#493d30]">
+        <div class="border-b border-zinc-700 p-6">
+            <h2 class="text-lg font-bold text-white">
                 Daftar Peralatan
-            </h3>
+            </h2>
 
-            <p class="mt-1 text-sm text-[#817568]">
+            <p class="mt-1 text-sm text-zinc-400">
                 Daftar seluruh peralatan fotografi yang tersedia.
             </p>
         </div>
@@ -334,80 +332,83 @@ new class extends Component
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
 
-                <thead class="bg-[#f5efe4] text-[#6f6253]">
+                <thead class="bg-zinc-800 text-xs uppercase tracking-wider text-amber-400">
                     <tr>
-                        <th class="px-5 py-4 font-semibold">Foto</th>
-                        <th class="px-5 py-4 font-semibold">Nama</th>
-                        <th class="px-5 py-4 font-semibold">Merek</th>
-                        <th class="px-5 py-4 font-semibold">Harga Sewa</th>
-                        <th class="px-5 py-4 font-semibold">Stok</th>
-                        <th class="px-5 py-4 font-semibold">Kondisi</th>
-                        <th class="px-5 py-4 font-semibold">Aksi</th>
+                        <th class="px-6 py-4">Foto</th>
+                        <th class="px-6 py-4">Nama</th>
+                        <th class="px-6 py-4">Merek</th>
+                        <th class="px-6 py-4">Harga Sewa</th>
+                        <th class="px-6 py-4">Stok</th>
+                        <th class="px-6 py-4">Kondisi</th>
+                        <th class="px-6 py-4">Aksi</th>
                     </tr>
                 </thead>
 
-                <tbody class="text-[#493d30]">
+                <tbody class="divide-y divide-zinc-800">
 
                     @forelse ($equipments as $equipment)
-                        <tr class="border-t border-[#eee5d8] transition hover:bg-[#faf8f3]">
+                    <tr class="transition hover:bg-zinc-800/70">
 
-                            <td class="px-5 py-4">
-                                @if ($equipment->image)
-                                    <img src="{{ asset('storage/' . $equipment->image) }}"
-                                         class="h-16 w-24 rounded-lg object-cover"
-                                         alt="{{ $equipment->name }}">
-                                @else
-                                    <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-[#f5efe4] text-xs text-[#a4864f]">
-                                        Belum ada foto
-                                    </div>
-                                @endif
-                            </td>
+                        <td class="px-6 py-4">
+                            @if ($equipment->image)
+                            <img src="{{ asset('storage/' . $equipment->image) }}"
+                                class="h-16 w-24 rounded-lg object-cover"
+                                alt="{{ $equipment->name }}">
+                            @else
+                            <div class="flex h-16 w-24 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 text-xs text-zinc-500">
+                                Belum ada foto
+                            </div>
+                            @endif
+                        </td>
 
-                            <td class="px-5 py-4 font-semibold">
-                                {{ $equipment->name }}
-                            </td>
+                        <td class="px-6 py-4 font-medium text-white">
+                            {{ $equipment->name }}
+                        </td>
 
-                            <td class="px-5 py-4">
-                                {{ $equipment->brand }}
-                            </td>
+                        <td class="px-6 py-4 text-zinc-300">
+                            {{ $equipment->brand }}
+                        </td>
 
-                            <td class="px-5 py-4 whitespace-nowrap">
-                                Rp {{ number_format($equipment->rental_price_per_day, 0, ',', '.') }}
-                            </td>
+                        <td class="whitespace-nowrap px-6 py-4 text-zinc-300">
+                            Rp {{ number_format($equipment->rental_price_per_day, 0, ',', '.') }}
+                        </td>
 
-                            <td class="px-5 py-4">
-                                {{ $equipment->stock }}
-                            </td>
+                        <td class="px-6 py-4 text-zinc-300">
+                            {{ $equipment->stock }}
+                        </td>
 
-                            <td class="px-5 py-4">
-                                @php
-                                    $conditions = [
-                                        'good' => 'Baik',
-                                        'fair' => 'Cukup Baik',
-                                        'damaged' => 'Rusak',
-                                    ];
-                                @endphp
+                        <td class="px-6 py-4">
+                            @php
+                            $conditions = [
+                            'good' => ['Baik', 'border-green-500/20 bg-green-500/10 text-green-400'],
+                            'fair' => ['Cukup Baik', 'border-amber-500/20 bg-amber-500/10 text-amber-400'],
+                            'damaged' => ['Rusak', 'border-red-500/20 bg-red-500/10 text-red-400'],
+                            ];
 
-                                {{ $conditions[$equipment->condition] ?? $equipment->condition }}
-                            </td>
+                            $kondisi = $conditions[$equipment->condition]
+                            ?? [$equipment->condition, 'border-zinc-600 bg-zinc-800 text-zinc-300'];
+                            @endphp
 
-                            <td class="px-5 py-4">
-                                <button type="button"
-                                        wire:click="edit({{ $equipment->id }})"
-                                        class="rounded-lg bg-[#f0e8d9] px-4 py-2 font-semibold text-[#947440] transition hover:bg-[#e8dcc8]">
-                                    Edit
-                                </button>
-                            </td>
+                            <span class="rounded-full border px-3 py-1 text-xs font-medium {{ $kondisi[1] }}">
+                                {{ $kondisi[0] }}
+                            </span>
+                        </td>
 
-                        </tr>
+                        <td class="px-6 py-4">
+                            <button type="button"
+                                wire:click="edit({{ $equipment->id }})"
+                                class="rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-400 transition hover:bg-amber-500/20">
+                                Edit
+                            </button>
+                        </td>
 
+                    </tr>
                     @empty
-                        <tr>
-                            <td colspan="7"
-                                class="px-5 py-8 text-center text-[#817568]">
-                                Belum ada peralatan fotografi.
-                            </td>
-                        </tr>
+                    <tr>
+                        <td colspan="7" class="px-6 py-10 text-center text-zinc-500">
+                            Belum ada peralatan fotografi.
+                        </td>
+                    </tr>
                     @endforelse
 
                 </tbody>

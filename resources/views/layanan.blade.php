@@ -1,4 +1,4 @@
-<x-public-layout title="Layanan – Studio Fotografi">
+<x-public-layout title="Layanan – Lumina Studio">
 
     <section class="mx-auto max-w-6xl px-5 pt-12 md:pt-20">
         <h1 class="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
