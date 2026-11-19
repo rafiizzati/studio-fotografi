@@ -1,28 +1,27 @@
-
-<x-layouts::app :title="__('Rekening Bank Saya')">
+<x-layouts.photographer :title="'Rekening Bank Saya'">
 
     <div class="flex flex-col gap-6">
 
         <div>
-            <h1 class="text-2xl font-bold">
+            <h1 class="text-2xl font-bold text-white">
                 Rekening Bank Saya
             </h1>
 
-            <p class="text-sm text-zinc-500">
+            <p class="text-sm text-zinc-400">
                 Tambahkan rekening bank untuk menerima pembayaran komisi fotografi.
             </p>
         </div>
 
         {{-- Notifikasi Berhasil --}}
         @if (session('success'))
-            <div class="rounded-lg bg-green-100 p-4 text-green-800">
+            <div class="rounded-lg bg-green-500/10 p-4 text-green-400">
                 {{ session('success') }}
             </div>
         @endif
 
         {{-- Notifikasi Error --}}
         @if ($errors->any())
-            <div class="rounded-lg bg-red-100 p-4 text-red-800">
+            <div class="rounded-lg bg-red-500/10 p-4 text-red-400">
                 <ul class="list-inside list-disc">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -32,9 +31,9 @@
         @endif
 
         {{-- Form Tambah Rekening --}}
-        <div class="rounded-xl border border-zinc-200 p-6 dark:border-zinc-700">
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
 
-            <h2 class="mb-4 text-lg font-semibold">
+            <h2 class="mb-4 text-lg font-semibold text-white">
                 Tambah Rekening Bank
             </h2>
 
@@ -46,7 +45,7 @@
                 @csrf
 
                 <div>
-                    <label class="mb-2 block text-sm font-medium">
+                    <label class="mb-2 block text-sm font-medium text-zinc-300">
                         Nama Bank
                     </label>
 
@@ -56,12 +55,12 @@
                         value="{{ old('bank_name') }}"
                         placeholder="Contoh: BCA, BRI, Mandiri"
                         required
-                        class="w-full rounded-lg border border-zinc-300 bg-transparent p-3 dark:border-zinc-600"
+                        class="w-full rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-white"
                     >
                 </div>
 
                 <div>
-                    <label class="mb-2 block text-sm font-medium">
+                    <label class="mb-2 block text-sm font-medium text-zinc-300">
                         Nama Pemilik Rekening
                     </label>
 
@@ -71,12 +70,12 @@
                         value="{{ old('account_holder') }}"
                         placeholder="Masukkan nama pemilik rekening"
                         required
-                        class="w-full rounded-lg border border-zinc-300 bg-transparent p-3 dark:border-zinc-600"
+                        class="w-full rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-white"
                     >
                 </div>
 
                 <div>
-                    <label class="mb-2 block text-sm font-medium">
+                    <label class="mb-2 block text-sm font-medium text-zinc-300">
                         Nomor Rekening
                     </label>
 
@@ -86,14 +85,14 @@
                         value="{{ old('account_number') }}"
                         placeholder="Masukkan nomor rekening"
                         required
-                        class="w-full rounded-lg border border-zinc-300 bg-transparent p-3 dark:border-zinc-600"
+                        class="w-full rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-white"
                     >
                 </div>
 
                 <div>
                     <button
                         type="submit"
-                        class="rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700"
+                        class="rounded-lg bg-amber-500 px-5 py-3 font-medium text-zinc-950 transition hover:bg-amber-400"
                     >
                         Ajukan Rekening
                     </button>
@@ -104,30 +103,30 @@
         </div>
 
         {{-- Riwayat Rekening --}}
-        <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
+        <div class="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900">
 
             <div class="p-4">
-                <h2 class="text-lg font-semibold">
+                <h2 class="text-lg font-semibold text-white">
                     Riwayat Rekening Bank
                 </h2>
             </div>
 
-            <table class="w-full text-sm">
+            <table class="w-full text-left text-sm">
 
-                <thead class="bg-zinc-100 dark:bg-zinc-800">
+                <thead class="bg-zinc-800 text-zinc-300">
                     <tr>
-                        <th class="p-3 text-left">Bank</th>
-                        <th class="p-3 text-left">Pemilik Rekening</th>
-                        <th class="p-3 text-left">Nomor Rekening</th>
-                        <th class="p-3 text-left">Status</th>
+                        <th class="p-3">Bank</th>
+                        <th class="p-3">Pemilik Rekening</th>
+                        <th class="p-3">Nomor Rekening</th>
+                        <th class="p-3">Status</th>
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody class="text-zinc-300">
 
                     @forelse ($bankAccounts as $bankAccount)
 
-                        <tr class="border-t border-zinc-200 dark:border-zinc-700">
+                        <tr class="border-t border-zinc-800">
 
                             <td class="p-3">
                                 {{ $bankAccount->bank_name }}
@@ -144,23 +143,23 @@
                             <td class="p-3">
 
                                 @if ($bankAccount->verification_status === 'verified')
-                                    <span class="rounded bg-green-100 px-2 py-1 text-green-700">
+                                    <span class="rounded bg-green-500/10 px-2 py-1 text-green-400">
                                         Terverifikasi
                                     </span>
 
                                 @elseif ($bankAccount->verification_status === 'rejected')
-                                    <span class="rounded bg-red-100 px-2 py-1 text-red-700">
+                                    <span class="rounded bg-red-500/10 px-2 py-1 text-red-400">
                                         Ditolak
                                     </span>
 
                                 @else
-                                    <span class="rounded bg-yellow-100 px-2 py-1 text-yellow-700">
+                                    <span class="rounded bg-yellow-500/10 px-2 py-1 text-yellow-400">
                                         Menunggu Verifikasi
                                     </span>
                                 @endif
 
                                 @if ($bankAccount->rejection_reason)
-                                    <p class="mt-2 text-red-600">
+                                    <p class="mt-2 text-red-400">
                                         Alasan: {{ $bankAccount->rejection_reason }}
                                     </p>
                                 @endif
@@ -187,4 +186,4 @@
 
     </div>
 
-</x-layouts::app>
+</x-layouts.photographer>

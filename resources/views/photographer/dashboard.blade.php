@@ -1,4 +1,3 @@
-
 <x-layouts.photographer :title="'Dashboard Fotografer'">
 
     {{-- Header Dashboard --}}
