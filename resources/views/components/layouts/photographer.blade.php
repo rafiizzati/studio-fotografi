@@ -1,81 +1,180 @@
-
-@props(['title' => 'Fotografer'])
-
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
-
-    <title>{{ $title }} | Lumina Studio</title>
-
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.head')
+    <title>{{ $title }} | Studio Fotografi</title>
 </head>
 
-<body class="min-h-screen bg-zinc-950 text-zinc-100">
+<body class="min-h-screen bg-white dark:bg-zinc-800">
 
     @php
         $user = auth()->user();
     @endphp
 
-    {{-- Header --}}
-    <header class="border-b border-zinc-800 bg-zinc-900 shadow-lg">
-        <div class="container mx-auto flex flex-wrap items-center justify-between gap-4 px-6 py-4">
+    <flux:sidebar sticky collapsible="mobile"
+        class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
 
-            {{-- Logo --}}
-            <a
-                href="{{ route('photographer.dashboard') }}"
-                class="text-xl font-bold text-amber-400 transition hover:text-amber-300"
-            >
-                Lumina Studio
-            </a>
+        {{-- Header Sidebar --}}
+        <flux:sidebar.header>
+            <x-app-logo
+                :sidebar="true"
+                :href="route('photographer.dashboard')"
+                wire:navigate
+            />
 
-            {{-- Navigasi --}}
-            <nav class="flex flex-wrap items-center gap-2 sm:gap-4">
+            <flux:sidebar.collapse class="lg:hidden" />
+        </flux:sidebar.header>
+
+        {{-- Menu Utama --}}
+        <flux:sidebar.nav>
+            <flux:sidebar.group :heading="__('Platform')" class="grid">
 
                 {{-- Dashboard --}}
-                <a
-                    href="{{ route('photographer.dashboard') }}"
-                    class="rounded-lg px-4 py-2 text-sm font-medium transition
-                    {{ request()->routeIs('photographer.dashboard')
-                        ? 'bg-amber-500/10 text-amber-400'
-                        : 'text-zinc-300 hover:bg-zinc-800 hover:text-amber-400' }}"
+                <flux:sidebar.item
+                    icon="home"
+                    :href="route('photographer.dashboard')"
+                    :current="request()->routeIs('photographer.dashboard', 'dashboard')"
+                    wire:navigate
                 >
                     Dashboard
-                </a>
+                </flux:sidebar.item>
 
                 {{-- Rekening Bank --}}
-                <a
-                    href="{{ route('photographer.bank-accounts.index') }}"
-                    class="rounded-lg px-4 py-2 text-sm font-medium transition
-                    {{ request()->routeIs('photographer.bank-accounts.*')
-                        ? 'bg-amber-500/10 text-amber-400'
-                        : 'text-zinc-300 hover:bg-zinc-800 hover:text-amber-400' }}"
+                <flux:sidebar.item
+                    icon="wallet"
+                    :href="route('photographer.bank-accounts.index')"
+                    :current="request()->routeIs('photographer.bank-accounts.*')"
+                    wire:navigate
                 >
                     Rekening Bank Saya
-                </a>
+                </flux:sidebar.item>
 
-                {{-- Logout --}}
-                <form action="{{ route('logout') }}" method="POST">
+            </flux:sidebar.group>
+        </flux:sidebar.nav>
+
+        <flux:spacer />
+
+        {{-- Repository dan Documentation --}}
+        <flux:sidebar.nav>
+
+            <flux:sidebar.item
+                icon="folder-git-2"
+                href="https://github.com/laravel/livewire-starter-kit"
+                target="_blank"
+            >
+                {{ __('Repository') }}
+            </flux:sidebar.item>
+
+            <flux:sidebar.item
+                icon="book-open-text"
+                href="https://laravel.com/docs/starter-kits#livewire"
+                target="_blank"
+            >
+                {{ __('Documentation') }}
+            </flux:sidebar.item>
+
+        </flux:sidebar.nav>
+
+        {{-- Kontrol Pengguna Desktop --}}
+        <x-desktop-user-menu
+            class="hidden lg:block"
+            :name="$user->name"
+        />
+
+    </flux:sidebar>
+
+    {{-- Header Mobile --}}
+    <flux:header class="lg:hidden">
+
+        <flux:sidebar.toggle
+            class="lg:hidden"
+            icon="bars-2"
+            inset="left"
+        />
+
+        <flux:spacer />
+
+        <flux:dropdown position="top" align="end">
+
+            <flux:profile
+                :initials="$user->initials()"
+                icon-trailing="chevron-down"
+            />
+
+            <flux:menu>
+
+                <flux:menu.radio.group>
+                    <div class="p-0 text-sm font-normal">
+                        <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
+
+                            <flux:avatar
+                                :name="$user->name"
+                                :initials="$user->initials()"
+                            />
+
+                            <div class="grid flex-1 text-start text-sm leading-tight">
+
+                                <flux:heading class="truncate">
+                                    {{ $user->name }}
+                                </flux:heading>
+
+                                <flux:text class="truncate">
+                                    {{ $user->email }}
+                                </flux:text>
+
+                            </div>
+                        </div>
+                    </div>
+                </flux:menu.radio.group>
+
+                <flux:menu.separator />
+
+                <flux:menu.radio.group>
+                    <flux:menu.item
+                        :href="route('profile.edit')"
+                        icon="cog"
+                        wire:navigate
+                    >
+                        {{ __('Settings') }}
+                    </flux:menu.item>
+                </flux:menu.radio.group>
+
+                <flux:menu.separator />
+
+                <form method="POST" action="{{ route('logout') }}" class="w-full">
                     @csrf
 
-                    <button
+                    <flux:menu.item
+                        as="button"
                         type="submit"
-                        class="rounded-lg px-4 py-2 text-sm font-medium text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
+                        icon="arrow-right-start-on-rectangle"
+                        class="w-full cursor-pointer"
+                        data-test="logout-button"
                     >
-                        Logout
-                    </button>
+                        {{ __('Log out') }}
+                    </flux:menu.item>
                 </form>
 
-            </nav>
-        </div>
-    </header>
+            </flux:menu>
+
+        </flux:dropdown>
+
+    </flux:header>
 
     {{-- Konten Halaman --}}
-    <main class="container mx-auto px-4 py-6 md:px-6 md:py-8">
+    <flux:main>
         {{ $slot }}
-    </main>
+    </flux:main>
+
+    {{-- Notifikasi --}}
+    @persist('toast')
+        <flux:toast.group>
+            <flux:toast />
+        </flux:toast.group>
+    @endpersist
+
+    @fluxScripts
 
 </body>
 </html>
