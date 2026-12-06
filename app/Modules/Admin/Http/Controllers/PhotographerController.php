@@ -22,8 +22,9 @@ class PhotographerController extends Controller
     {
         Gate::authorize('viewAny', User::class);
 
-        $photographers = User::query()
+          $photographers = User::query()
             ->where('role', 'photographer')
+            ->where('studio_id', auth()->user()->studio_id)
             ->orderBy('name')
             ->paginate(10);
 
@@ -39,15 +40,18 @@ class PhotographerController extends Controller
     public function store(
         StorePhotographerRequest $request
     ): RedirectResponse {
-        $data = $request->validated();
+       $data = $request->validated();
 
-        $photographer = DB::transaction(function () use ($data) {
+        $studioId = $request->user()->studio_id;
+
+        $photographer = DB::transaction(function () use ($data, $studioId) {
             return User::create([
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => Str::random(48),
                 'role' => 'photographer',
                 'status' => 'active',
+                'studio_id' => $studioId,
             ]);
         });
 

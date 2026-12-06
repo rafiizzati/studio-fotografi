@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function (): void {
             \App\Support\Routing\PortalRoutes::photographer(base_path('routes/photographer.php'));
             \App\Support\Routing\PortalRoutes::admin(base_path('routes/admin.php'));
+            // BARU: portal super admin
+            \App\Support\Routing\PortalRoutes::superAdmin(base_path('routes/super.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

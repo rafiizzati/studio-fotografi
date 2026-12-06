@@ -19,6 +19,7 @@ class PhotographerCommissionController extends Controller
 
         $photographers = User::query()
             ->where('role', 'photographer')
+            ->where('studio_id', auth()->user()->studio_id)
             ->orderBy('name')
             ->get();
 
@@ -61,7 +62,7 @@ class PhotographerCommissionController extends Controller
 
         $photographer = User::findOrFail($data['photographer_id']);
 
-        if ($photographer->role !== 'photographer') {
+                if ($photographer->role !== 'photographer' || $photographer->studio_id !== $request->user()->studio_id) {
             return back()->withErrors([
                 'photographer_id' => 'Pengguna yang dipilih bukan fotografer.',
             ])->withInput();

@@ -14,7 +14,7 @@ class EquipmentPolicy
 
     public function view(User $user, Equipment $equipment): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() && $equipment->studio_id === $user->studio_id;
     }
 
     public function create(User $user): bool
@@ -24,11 +24,11 @@ class EquipmentPolicy
 
     public function update(User $user, Equipment $equipment): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() && $equipment->studio_id === $user->studio_id;
     }
 
     public function delete(User $user, Equipment $equipment): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() && $equipment->studio_id === $user->studio_id;
     }
 }

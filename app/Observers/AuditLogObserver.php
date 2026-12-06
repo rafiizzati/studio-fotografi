@@ -51,8 +51,11 @@ class AuditLogObserver
     ): void {
         $user = Auth::user();
 
-        // Pastikan pengguna adalah Admin
-        if (!$user instanceof User || !$user->isAdmin()) {
+               // Pastikan pengguna adalah Admin studio atau Super Admin
+                $user = Auth::user();
+
+        // Hanya catat aktivitas Admin studio atau Super Admin
+        if (! $user instanceof User || ! ($user->isAdmin() || $user->isSuperAdmin())) {
             return;
         }
 
@@ -89,6 +92,7 @@ class AuditLogObserver
         // Simpan aktivitas Admin
         AuditLog::create([
             'user_id' => $user->id,
+            'studio_id' => $user->studio_id,
             'action' => $action,
             'module' => $model->getTable(),
             'record_id' => $model->getKey(),

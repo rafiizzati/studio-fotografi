@@ -14,7 +14,7 @@
                 </p>
 
                 <h1 class="text-3xl font-bold md:text-4xl">
-                    Selamat Datang, Admin Studio!
+                    Selamat Datang, {{ auth()->user()->name }}!
                 </h1>
 
                 <p class="mt-3 max-w-xl text-sm leading-6 text-zinc-300">
@@ -52,7 +52,7 @@
                     </div>
 
                     <p class="mt-4 text-xs text-zinc-500">
-                        Seluruh akun terdaftar
+                        Akun admin dan fotografer studio
                     </p>
                 </div>
 
@@ -80,7 +80,7 @@
                 <div class="rounded-xl border border-zinc-700 bg-zinc-900 p-5 shadow-lg transition hover:border-amber-500/50">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-sm text-zinc-400">Pelanggan Aktif</p>
+                            <p class="text-sm text-zinc-400">Pelanggan</p>
                             <h3 class="mt-2 text-3xl font-bold text-amber-400">
                                 {{ number_format($totalCustomers) }}
                             </h3>
@@ -92,7 +92,7 @@
                     </div>
 
                     <p class="mt-4 text-xs text-zinc-500">
-                        Pelanggan dengan status aktif
+                        Pelanggan yang pernah memesan
                     </p>
                 </div>
 

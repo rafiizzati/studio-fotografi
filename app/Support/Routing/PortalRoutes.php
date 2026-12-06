@@ -6,7 +6,14 @@ use Closure;
 use Illuminate\Support\Facades\Route;
 
 final class PortalRoutes
-{
+{    /** Portal super admin (mengelola seluruh studio). */
+    public static function superAdmin(Closure|string $routes): void
+    {
+        Route::middleware(['web', 'auth', 'verified', 'role:super_admin'])
+            ->prefix('super')
+            ->name('super.')
+            ->group($routes);
+    }
     /** Portal operator/fotografer (internal). */
     public static function photographer(Closure|string $routes): void
     {

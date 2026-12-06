@@ -9,11 +9,18 @@
     @php
     $user = auth()->user();
 
-    $dashboardRoute = $user?->isAdmin()
+       $dashboardRoute = $user?->isSuperAdmin()
+    ? route('super.dashboard')
+    : ($user?->isAdmin()
     ? route('admin.dashboard')
     : ($user?->isPhotographer()
     ? route('photographer.dashboard')
-    : route('dashboard'));
+    : route('dashboard')));
+
+    // Admin dan fotografer melihat nama studionya di sidebar
+    $sidebarHeading = ($user?->isAdmin() || $user?->isPhotographer())
+    ? ($user->studio?->name ?? __('Platform'))
+    : __('Platform');
     @endphp
 
     <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
@@ -27,16 +34,29 @@
         </flux:sidebar.header>
 
         <flux:sidebar.nav>
-            <flux:sidebar.group :heading="__('Platform')" class="grid">
+            <flux:sidebar.group :heading="$sidebarHeading" class="grid">
 
                 {{-- Menu Dashboard --}}
                 <flux:sidebar.item
                     icon="home"
                     :href="$dashboardRoute"
-                    :current="request()->routeIs('admin.dashboard', 'photographer.dashboard', 'dashboard')"
+                    :current="request()->routeIs('super.dashboard', 'admin.dashboard', 'photographer.dashboard', 'dashboard')"
                     wire:navigate>
                     {{ __('Dashboard') }}
                 </flux:sidebar.item>
+
+                                {{-- Menu Khusus Super Admin --}}
+                @if ($user?->isSuperAdmin())
+
+                <flux:sidebar.item
+                    icon="building-storefront"
+                    :href="route('super.studios.index')"
+                    :current="request()->routeIs('super.studios.*')"
+                    wire:navigate>
+                    Kelola Studio
+                </flux:sidebar.item>
+
+                @endif
 
                 {{-- Menu Khusus Admin --}}
                 @if ($user?->isAdmin())

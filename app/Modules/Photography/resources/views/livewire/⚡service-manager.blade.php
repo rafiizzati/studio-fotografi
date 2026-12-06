@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Support\ServiceCategory;
 use App\Models\PhotographyService;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
@@ -12,6 +13,7 @@ new class extends Component
 
     public $services;
     public $name = '';
+    public $category = '';
     public $description = '';
     public $price = '';
     public $duration_hours = 1;
@@ -33,6 +35,7 @@ new class extends Component
     {
         $this->validate([
             'name' => 'required|string|max:150',
+            'category' => 'required|in:' . implode(',', ServiceCategory::ALL),
             'description' => 'nullable|string',
             'price' => 'required|integer|min:0',
             'duration_hours' => 'required|integer|min:1',
@@ -47,6 +50,7 @@ new class extends Component
         }
 
         $service->name = $this->name;
+        $service->category = $this->category;
         $service->description = $this->description;
         $service->price = $this->price;
         $service->duration_hours = $this->duration_hours;
@@ -80,6 +84,7 @@ new class extends Component
 
         $this->editingId = $service->id;
         $this->name = $service->name;
+        $this->category = $service->category ?? '';
         $this->description = $service->description;
         $this->price = $service->price;
         $this->duration_hours = $service->duration_hours;
@@ -97,6 +102,7 @@ new class extends Component
     {
         $this->reset([
             'name',
+            'category',
             'description',
             'price',
             'image',
@@ -147,6 +153,29 @@ new class extends Component
             >
 
             @error('name')
+                <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
+            @enderror
+        </div>
+
+                {{-- Kategori --}}
+        <div>
+            <label class="mb-2 block text-sm font-medium text-zinc-300">
+                Kategori
+            </label>
+
+            <select
+                wire:model="category"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+            >
+                <option value="">Pilih kategori</option>
+                @foreach (\App\Support\ServiceCategory::ALL as $option)
+                    <option value="{{ $option }}">{{ $option }}</option>
+                @endforeach
+            </select>
+
+            <p class="mt-1 text-xs text-zinc-500">Dipakai pelanggan untuk mencari studio berdasarkan jenis foto.</p>
+
+            @error('category')
                 <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
             @enderror
         </div>
@@ -309,6 +338,7 @@ new class extends Component
                     <tr>
                         <th class="px-6 py-4">Foto</th>
                         <th class="px-6 py-4">Nama</th>
+                        <th class="px-6 py-4">Kategori</th>
                         <th class="px-6 py-4">Harga</th>
                         <th class="px-6 py-4">Durasi</th>
                         <th class="px-6 py-4">Status</th>
@@ -339,6 +369,10 @@ new class extends Component
                                 {{ $service->name }}
                             </td>
 
+                            <td class="px-6 py-4 text-zinc-300">
+                                {{ $service->category ?? 'Belum dipilih' }}
+                            </td>
+
                             <td class="whitespace-nowrap px-6 py-4 text-zinc-300">
                                 Rp {{ number_format($service->price, 0, ',', '.') }}
                             </td>
@@ -366,7 +400,7 @@ new class extends Component
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-10 text-center text-zinc-500">
+                            <td colspan="7" class="px-6 py-10 text-center text-zinc-500">
                                 Belum ada layanan fotografi.
                             </td>
                         </tr>

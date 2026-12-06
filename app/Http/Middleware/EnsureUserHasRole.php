@@ -8,13 +8,20 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserHasRole
 {
-    public function handle(Request $request, Closure $next, string $role): Response
+    /**
+     * Pemakaian: role:admin  atau  role:admin,super_admin
+     */
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();
 
-        // Tolak jika: belum login, akun nonaktif, atau role tidak cocok
-        if ($user === null || $user->status !== 'active' || $user->role !== $role) {
+        if ($user === null || $user->status !== 'active' || ! in_array($user->role, $roles, true)) {
             abort(403, 'Akses ditolak.');
+        }
+
+        // Admin dan fotografer terikat ke studio yang harus aktif
+        if (in_array($user->role, ['admin', 'photographer'], true) && $user->studio?->status !== 'active') {
+            abort(403, 'Studio Anda sedang dinonaktifkan.');
         }
 
         return $next($request);

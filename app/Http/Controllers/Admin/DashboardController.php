@@ -3,36 +3,38 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\PhotographerSchedule;
 use App\Models\AuditLog;
+use App\Models\Order;
 use App\Models\PhotographerBankAccount;
-use Illuminate\Support\Facades\DB;
+use App\Models\PhotographerSchedule;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        // Statistik pengguna
-        $totalUsers = User::count();
+        $studioId = auth()->user()->studio_id;
+
+        // Akun admin dan fotografer milik studio ini
+        $totalUsers = User::whereIn('role', ['admin', 'photographer'])
+            ->where('studio_id', $studioId)
+            ->count();
 
         $totalPhotographers = User::where('role', 'photographer')
+            ->where('studio_id', $studioId)
             ->where('status', 'active')
             ->count();
 
-        $totalCustomers = User::where('role', 'customer')
-            ->where('status', 'active')
-            ->count();
+        // Pelanggan yang pernah memesan di studio ini
+        // (Order sudah otomatis dibatasi per studio)
+        $totalCustomers = Order::distinct()->count('customer_id');
 
-        // Statistik pesanan
-        $totalOrders = DB::table('orders')->count();
+        // Statistik pesanan studio ini
+        $totalOrders = Order::count();
 
-        $pendingOrders = DB::table('orders')
-            ->where('status', 'pending')
-            ->count();
+        $pendingOrders = Order::where('status', 'pending')->count();
 
-        $totalOrderValue = DB::table('orders')
-            ->sum('total_amount');
+        $totalOrderValue = Order::sum('total_amount');
 
         // Statistik rekening fotografer
         $pendingBankAccounts = PhotographerBankAccount::where(

@@ -1,12 +1,22 @@
-@props(['title' => 'Lumina Studio'])
+@props(['title' => 'Studio Fotografi'])
 
 @php
+    // Nama platform: ubah di sini kalau ingin nama lain
+    $platform = 'Studio Fotografi';
+
     $nav = [
         ['home', 'Beranda'],
-        ['layanan', 'Layanan'],
-        ['sewa-alat', 'Sewa alat'],
-        ['booking', 'Booking'],
     ];
+
+    // Tombol kanan atas mengikuti peran akun
+    $u = auth()->user();
+    [$ctaHref, $ctaLabel] = match (true) {
+        $u?->isSuperAdmin()   => [route('super.dashboard'), 'Dashboard'],
+        $u?->isAdmin()        => [route('admin.dashboard'), 'Dashboard'],
+        $u?->isPhotographer() => [route('photographer.dashboard'), 'Dashboard'],
+        $u !== null           => [null, null],
+        default               => [route('login'), 'Masuk'],
+    };
 @endphp
 
 <!DOCTYPE html>
@@ -16,7 +26,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F5F4F0">
-    <title>{{ $title }}</title>
+    <title>{{ $title }} | {{ $platform }}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +45,7 @@
                     <circle cx="16" cy="16" r="5"/>
                     <path d="M16 3l5 9M27.2 9.5L17.8 11M27.2 22.5l-7.4-6M16 29l-5-9M4.8 22.5l9.4-1.5M4.8 9.5l7.4 6"/>
                 </svg>
-                <span class="font-display text-lg font-semibold leading-none">Lumina Studio</span>
+                <span class="font-display text-lg font-semibold leading-none">{{ $platform }}</span>
             </a>
 
             <button type="button" data-nav-toggle aria-controls="nav-menu" aria-expanded="false" aria-label="Buka menu"
@@ -53,9 +63,9 @@
                        class="rounded-full px-4 py-2.5 transition hover:text-brass md:py-2 {{ $active ? 'bg-brass-soft text-brass-deep' : 'text-mute' }}">{{ $label }}</a>
                 @endforeach
 
-                <x-button :href="auth()->check() ? route('dashboard') : route('login')" size="sm" class="mt-2 md:ml-2 md:mt-0">
-                    {{ auth()->check() ? 'Dashboard' : 'Masuk' }}
-                </x-button>
+                @if ($ctaHref)
+                    <x-button :href="$ctaHref" size="sm" class="mt-2 md:ml-2 md:mt-0">{{ $ctaLabel }}</x-button>
+                @endif
             </nav>
         </div>
     </header>
@@ -66,33 +76,24 @@
 
     {{-- Footer --}}
     <footer class="mt-24 bg-ink text-white/80">
-        <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr]">
             <div>
-                <p class="font-display text-2xl font-semibold text-white">Lumina Studio</p>
+                <p class="font-display text-2xl font-semibold text-white">{{ $platform }}</p>
                 <p class="mt-3 max-w-xs text-sm leading-relaxed text-white/60">
-                    Mengabadikan momen, menyimpan kenangan. Sesi foto dan sewa alat dalam satu tempat.
+                    Temukan studio foto yang pas dan sewa perlengkapan dalam satu tempat.
                 </p>
             </div>
 
             <div>
                 <p class="text-sm font-semibold text-white">Jelajahi</p>
                 <ul class="mt-3 space-y-2 text-sm">
-                    <li><a href="{{ route('layanan') }}" class="transition hover:text-white">Layanan foto</a></li>
-                    <li><a href="{{ route('sewa-alat') }}" class="transition hover:text-white">Sewa alat</a></li>
-                    <li><a href="{{ route('booking') }}" class="transition hover:text-white">Booking sesi</a></li>
+                    <li><a href="{{ route('home') }}#studio" class="transition hover:text-white">Daftar studio</a></li>
                 </ul>
-            </div>
-
-            <div>
-                <p class="text-sm font-semibold text-white">Butuh bantuan?</p>
-                <p class="mt-3 text-sm leading-relaxed text-white/60">Ceritakan idemu, nanti kami bantu susun konsepnya.</p>
-                <a href="https://wa.me/" target="_blank" rel="noopener"
-                   class="mt-3 inline-block text-sm font-semibold text-[#F4C58A] underline-offset-4 hover:underline">Chat lewat WhatsApp</a>
             </div>
         </div>
 
         <div class="border-t border-white/10 px-5 py-5 text-center text-xs text-white/50">
-            © {{ date('Y') }} Lumina Studio. All rights reserved.
+            © {{ date('Y') }} {{ $platform }}. All rights reserved.
         </div>
     </footer>
 

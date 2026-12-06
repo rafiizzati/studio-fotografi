@@ -2,38 +2,15 @@
 
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PhotographerBankAccountController;
+use App\Http\Controllers\StudioPageController;
 use App\Http\Middleware\EnsureUserHasRole;
-use App\Models\Equipment;
-use App\Models\PhotographyService;
 use Illuminate\Support\Facades\Route;
 
-// Beranda
-Route::get('/', function () {
-    return view('welcome', [
-        'services' => PhotographyService::where('status', 'active')
-            ->orderBy('price')
-            ->get(),
-        'equipment' => Equipment::where('stock', '>', 0)->get(),
-    ]);
-})->name('home');
+// Beranda: daftar studio
+Route::get('/', [StudioPageController::class, 'index'])->name('home');
 
-// Layanan
-Route::get('/layanan', function () {
-    return view('layanan', [
-        'services' => PhotographyService::where('status', 'active')
-            ->orderBy('price')
-            ->get(),
-    ]);
-})->name('layanan');
-
-// Sewa Alat
-Route::get('/sewa-alat', function () {
-    return view('sewa-alat', [
-        'equipment' => Equipment::where('stock', '>', 0)
-            ->orderBy('name')
-            ->get(),
-    ]);
-})->name('sewa-alat');
+// Halaman satu studio
+Route::get('/studio/{studio}', [StudioPageController::class, 'show'])->name('studio.show');
 
 // Route untuk pengguna yang sudah login dan terverifikasi
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -43,18 +20,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         $user = request()->user();
 
         return redirect()->route(match (true) {
+            $user->isSuperAdmin()   => 'super.dashboard',
             $user->isAdmin()        => 'admin.dashboard',
             $user->isPhotographer() => 'photographer.dashboard',
             default                 => 'home',
         });
     })->name('dashboard');
 
-    // Booking
-    Route::get('/booking', [BookingController::class, 'create'])
-        ->name('booking');
+   
+    // Booking per studio
+    Route::get('/studio/{studio}/booking', [BookingController::class, 'create'])
+        ->name('studio.booking');
 
-    Route::post('/booking', [BookingController::class, 'store'])
-        ->name('booking.store');
+    Route::post('/studio/{studio}/booking', [BookingController::class, 'store'])
+        ->name('studio.booking.store');
 
     Route::get('/booking/{order}', [BookingController::class, 'show'])
         ->name('booking.show');

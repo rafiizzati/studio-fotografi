@@ -20,7 +20,7 @@ class PhotographyServicePolicy
      */
     public function view(User $user, PhotographyService $service): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() && $service->studio_id === $user->studio_id;
     }
 
     /**
@@ -36,7 +36,7 @@ class PhotographyServicePolicy
      */
     public function update(User $user, PhotographyService $service): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() && $service->studio_id === $user->studio_id;
     }
 
     /**
@@ -44,6 +44,6 @@ class PhotographyServicePolicy
      */
     public function delete(User $user, PhotographyService $service): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() && $service->studio_id === $user->studio_id;
     }
 }

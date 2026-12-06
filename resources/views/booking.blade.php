@@ -8,6 +8,7 @@
 <x-public-layout title="Booking – LUMINA STUDIO">
 
     <section class="mx-auto max-w-6xl px-5 pb-12 pt-12 md:pt-20">
+          <a href="{{ route('studio.show', $studio) }}" class="text-sm font-semibold text-brass underline-offset-4 hover:underline">{{ $studio->name }}</a>
         <h1 class="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
             Pilih layanan dan jadwal
         </h1>
@@ -22,7 +23,7 @@
             </div>
         @endif
 
-        <form id="booking-form" method="POST" action="{{ route('booking.store') }}"
+        <form id="booking-form" method="POST" action="{{ route('studio.booking.store', $studio) }}"
               class="mt-10 grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-14">
             @csrf
 

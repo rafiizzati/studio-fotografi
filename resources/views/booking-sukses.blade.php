@@ -1,4 +1,4 @@
-<x-public-layout title="Pesanan dibuat – Lumina Studio">
+<x-public-layout title="Pesanan dibuat">
 
     <section class="mx-auto max-w-xl px-5 pb-6 pt-12 md:pt-20">
         <div class="text-center">
@@ -12,7 +12,10 @@
         {{-- Tiket --}}
         <div class="relative mt-10 rounded-[2rem] border border-line bg-white p-6 md:p-8">
 
-            <p class="text-sm text-mute">Jadwal</p>
+            <p class="text-sm text-mute">Studio</p>
+            <p class="mt-1 font-display text-xl font-semibold">{{ $order->studio?->name ?? '-' }}</p>
+
+            <p class="mt-6 text-sm text-mute">Jadwal</p>
             <p class="mt-1 font-display text-xl font-semibold">{{ $order->scheduled_at->locale('id')->translatedFormat('l, d F Y · H:i') }} WIB</p>
 
             <div class="mt-8 space-y-3 border-t border-dashed border-line pt-6">

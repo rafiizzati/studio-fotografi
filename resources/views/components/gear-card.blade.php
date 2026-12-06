@@ -1,16 +1,13 @@
-{{-- $detail = true  -> tombol membuka dialog detail (halaman Sewa Alat)
-     $detail = false -> tombol menuju halaman Sewa Alat (beranda)        --}}
-@props(['item', 'detail' => false])
+{{-- Kartu alat sewa. Tombol "Lihat detail" membuka dialog (x-gear-dialog) di halaman studio. --}}
+@props(['item'])
 
 <article class="flex flex-col rounded-[1.75rem] border border-line bg-white p-3 data-[hidden=true]:hidden"
-    @if ($detail)
-        data-gear
-        data-brand="{{ $item->brand }}"
-        data-name="{{ $item->name }}"
-        data-price="{{ $item->rental_price_per_day }}"
-        data-spec="{{ $item->specification }}"
-        data-stock="{{ $item->stock }}"
-    @endif
+    data-gear
+    data-brand="{{ $item->brand }}"
+    data-name="{{ $item->name }}"
+    data-price="{{ $item->rental_price_per_day }}"
+    data-spec="{{ $item->specification }}"
+    data-stock="{{ $item->stock }}"
 >
     <div class="relative">
         @if ($item->image)
@@ -37,11 +34,7 @@
                 <span class="font-body text-xs font-medium text-mute">/ hari</span>
             </p>
 
-            @if ($detail)
-                <x-button data-open-detail variant="soft" size="sm" class="shrink-0">Lihat detail</x-button>
-            @else
-                <x-button :href="route('sewa-alat')" variant="soft" size="sm" class="shrink-0">Lihat detail</x-button>
-            @endif
+            <x-button data-open-detail variant="soft" size="sm" class="shrink-0">Lihat detail</x-button>
         </div>
     </div>
 </article>

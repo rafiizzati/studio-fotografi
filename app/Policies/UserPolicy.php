@@ -25,19 +25,21 @@ class UserPolicy
     /**
      * Mengubah data fotografer.
      */
-    public function update(User $user, User $photographer): bool
+     public function update(User $user, User $photographer): bool
     {
         return $user->isAdmin()
-            && $photographer->role === 'photographer';
+            && $photographer->role === 'photographer'
+            && $photographer->studio_id === $user->studio_id;
     }
 
     /**
      * Menghapus fotografer.
      */
-    public function delete(User $user, User $photographer): bool
+        public function delete(User $user, User $photographer): bool
     {
         return $user->isAdmin()
             && $photographer->role === 'photographer'
+            && $photographer->studio_id === $user->studio_id
             && $user->id !== $photographer->id;
     }
 }

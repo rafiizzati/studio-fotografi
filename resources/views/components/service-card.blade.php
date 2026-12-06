@@ -1,4 +1,4 @@
-@props(['service', 'cta' => 'Pesan slot'])
+@props(['service', 'studio' => null, 'cta' => 'Pesan slot'])
 
 <article class="flex flex-col rounded-[1.75rem] border border-line bg-white p-3">
     <div class="relative">
@@ -23,7 +23,7 @@
                 <p class="text-xs text-mute">Mulai dari</p>
                 <p class="font-display text-xl font-semibold tabular-nums">Rp {{ number_format($service->price, 0, ',', '.') }}</p>
             </div>
-            <x-button :href="route('booking', ['layanan' => $service->id])" variant="soft" size="sm" class="shrink-0">
+            <x-button :href="route('studio.booking', ['studio' => $studio ?? $service->studio, 'layanan' => $service->id])" variant="soft" size="sm" class="shrink-0">
                 {{ $cta }}
             </x-button>
         </div>
