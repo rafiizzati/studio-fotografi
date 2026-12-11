@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Order;
 use App\Models\User;
 use App\Models\Studio;
 use App\Models\PhotographerCommission;
@@ -35,6 +36,7 @@ class AppServiceProvider extends ServiceProvider
         PhotographerCommission::observe(AuditLogObserver::class);
         PhotographerBankAccount::observe(AuditLogObserver::class);
         Studio::observe(AuditLogObserver::class);
+        Order::observe(AuditLogObserver::class);
     }
 
     /**

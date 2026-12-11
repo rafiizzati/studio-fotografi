@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\Admin\OrderController;
 use App\Modules\Admin\Http\Controllers\PhotographerController;
 use App\Modules\Admin\Http\Controllers\PhotographerCommissionController;
 use App\Http\Controllers\Admin\PhotographerBankAccountController;
@@ -23,6 +24,17 @@ Route::get('/services', function () {
 Route::get('/equipment', function () {
     return view('photography::admin.equipment');
 })->name('equipment');
+
+// MANAJEMEN PESANAN
+Route::get('/orders', [
+    OrderController::class,
+    'index',
+])->name('orders.index');
+
+Route::patch('/orders/{order}/status', [
+    OrderController::class,
+    'updateStatus',
+])->name('orders.status');
 
 // MANAJEMEN FOTOGRAFER
 Route::get('/photographers', [

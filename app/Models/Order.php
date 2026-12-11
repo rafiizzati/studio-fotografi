@@ -10,6 +10,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Order extends Model
 {
     use BelongsToStudio;
+        /** Status pesanan dan labelnya. */
+    public const STATUSES = [
+        'pending'   => 'Menunggu',
+        'confirmed' => 'Dikonfirmasi',
+        'completed' => 'Selesai',
+        'cancelled' => 'Dibatalkan',
+    ];
+
+    /** Perubahan status yang diperbolehkan (selesai dan batal bersifat final). */
+    public const TRANSITIONS = [
+        'pending'   => ['confirmed', 'cancelled'],
+        'confirmed' => ['completed', 'cancelled'],
+        'completed' => [],
+        'cancelled' => [],
+    ];
     protected $fillable = [
         'studio_id',
         'order_number',

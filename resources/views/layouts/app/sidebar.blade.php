@@ -76,6 +76,14 @@
                     wire:navigate>
                     Manajemen Peralatan
                 </flux:sidebar.item>
+                
+                 <flux:sidebar.item
+                    icon="clipboard-document-list"
+                    :href="route('admin.orders.index')"
+                    :current="request()->routeIs('admin.orders.*')"
+                    wire:navigate>
+                    Manajemen Pesanan
+                </flux:sidebar.item>
 
                 <flux:sidebar.item
                     icon="users"
