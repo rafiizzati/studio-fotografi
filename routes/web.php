@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\StudioRegistrationController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PhotographerBankAccountController;
 use App\Http\Controllers\StudioPageController;
@@ -11,6 +12,16 @@ Route::get('/', [StudioPageController::class, 'index'])->name('home');
 
 // Halaman satu studio
 Route::get('/studio/{studio}', [StudioPageController::class, 'show'])->name('studio.show');
+// Pendaftaran studio baru
+Route::get('/daftar-studio', [StudioRegistrationController::class, 'create'])
+    ->name('studio.register');
+
+Route::post('/daftar-studio', [StudioRegistrationController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('studio.register.store');
+
+Route::get('/daftar-studio/terkirim', [StudioRegistrationController::class, 'done'])
+    ->name('studio.register.done');
 
 // Route untuk pengguna yang sudah login dan terverifikasi
 Route::middleware(['auth', 'verified'])->group(function () {

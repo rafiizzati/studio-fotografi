@@ -6,6 +6,7 @@
 
     $nav = [
         ['home', 'Beranda'],
+        ['studio.register', 'Daftarkan studio'],
     ];
 
     // Tombol kanan atas mengikuti peran akun
@@ -88,6 +89,7 @@
                 <p class="text-sm font-semibold text-white">Jelajahi</p>
                 <ul class="mt-3 space-y-2 text-sm">
                     <li><a href="{{ route('home') }}#studio" class="transition hover:text-white">Daftar studio</a></li>
+                     <li><a href="{{ route('studio.register') }}" class="transition hover:text-white">Daftarkan studio</a></li>
                 </ul>
             </div>
         </div>

@@ -98,4 +98,15 @@
         </ol>
     </section>
 
+        {{-- Ajak studio bergabung --}}
+    <section class="mx-auto mt-24 max-w-6xl px-5">
+        <div class="grid items-center gap-6 rounded-[2rem] bg-ink p-8 text-white md:grid-cols-[1fr_auto] md:p-12">
+            <div>
+                <h2 class="font-display text-3xl font-semibold tracking-tight md:text-4xl">Punya studio foto?</h2>
+                <p class="mt-2 max-w-xl text-white/65">Daftarkan studiomu, kirim portofolio, dan setelah disetujui studiomu tampil di sini untuk dipilih pelanggan.</p>
+            </div>
+            <x-button :href="route('studio.register')" size="lg" class="shrink-0">Daftarkan studio</x-button>
+        </div>
+    </section>
+    
 </x-public-layout>

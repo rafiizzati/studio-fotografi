@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\Admin\StudioProfileController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Modules\Admin\Http\Controllers\PhotographerController;
 use App\Modules\Admin\Http\Controllers\PhotographerCommissionController;
@@ -24,6 +25,17 @@ Route::get('/services', function () {
 Route::get('/equipment', function () {
     return view('photography::admin.equipment');
 })->name('equipment');
+
+// PROFIL STUDIO
+Route::get('/studio', [
+    StudioProfileController::class,
+    'edit',
+])->name('studio.edit');
+
+Route::put('/studio', [
+    StudioProfileController::class,
+    'update',
+])->name('studio.update');
 
 // MANAJEMEN PESANAN
 Route::get('/orders', [

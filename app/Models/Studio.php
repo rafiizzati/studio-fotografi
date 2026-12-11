@@ -31,8 +31,31 @@ class Studio extends Model
     }
 
     public function isActive(): bool
+    
     {
         return $this->status === 'active';
+    }
+
+        /** Alamat gambar logo, atau null jika belum ada. */
+    public function logoUrl(): ?string
+    {
+        return $this->logo ? asset('storage/' . $this->logo) : null;
+    }
+
+    /** Tautan WhatsApp (wa.me), atau null jika nomor kosong. Awalan 0 diganti 62. */
+    public function whatsappUrl(): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $this->whatsapp);
+
+        if ($digits === '') {
+            return null;
+        }
+
+        if (str_starts_with($digits, '0')) {
+            $digits = '62' . substr($digits, 1);
+        }
+
+        return 'https://wa.me/' . $digits;
     }
 
     public function services(): HasMany

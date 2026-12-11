@@ -4,8 +4,12 @@
     <section class="mx-auto max-w-6xl px-5 pt-10 md:pt-16">
         <a href="{{ route('home') }}#studio" class="text-sm font-semibold text-brass underline-offset-4 hover:underline">Semua studio</a>
 
+         @if ($studio->logoUrl())
+            <img src="{{ $studio->logoUrl() }}" alt="Logo {{ $studio->name }}" class="mt-6 h-16 w-16 rounded-2xl border border-line object-cover">
+        @endif
+
         @if ($studio->city)
-            <p class="mt-6 text-sm font-semibold text-brass-deep">{{ $studio->city }}</p>
+            <p class="mt-4 text-sm font-semibold text-brass-deep">{{ $studio->city }}</p>
         @endif
 
         <h1 class="mt-1 font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">{{ $studio->name }}</h1>
@@ -19,6 +23,9 @@
             <x-button href="#paket" variant="ghost">Lihat paket</x-button>
             @if ($equipment->isNotEmpty())
                 <x-button href="#alat" variant="ghost">Alat sewa</x-button>
+            @endif
+            @if ($studio->whatsappUrl())
+                <x-button :href="$studio->whatsappUrl()" target="_blank" rel="noopener" variant="ghost">Chat WhatsApp</x-button>
             @endif
         </div>
     </section>

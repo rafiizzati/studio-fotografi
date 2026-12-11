@@ -21,6 +21,9 @@
     $sidebarHeading = ($user?->isAdmin() || $user?->isPhotographer())
     ? ($user->studio?->name ?? __('Platform'))
     : __('Platform');
+        $pendingApplications = $user?->isSuperAdmin()
+    ? \App\Models\StudioApplication::where('status', 'pending')->count()
+    : 0;
     @endphp
 
     <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
@@ -45,7 +48,7 @@
                     {{ __('Dashboard') }}
                 </flux:sidebar.item>
 
-                                {{-- Menu Khusus Super Admin --}}
+                 {{-- Menu Khusus Super Admin --}}
                 @if ($user?->isSuperAdmin())
 
                 <flux:sidebar.item
@@ -54,6 +57,15 @@
                     :current="request()->routeIs('super.studios.*')"
                     wire:navigate>
                     Kelola Studio
+                </flux:sidebar.item>
+
+                 <flux:sidebar.item
+                    icon="inbox-arrow-down"
+                    :href="route('super.applications.index')"
+                    :current="request()->routeIs('super.applications.*')"
+                    :badge="$pendingApplications ?: null"
+                    wire:navigate>
+                    Pengajuan Studio
                 </flux:sidebar.item>
 
                 @endif
@@ -76,13 +88,21 @@
                     wire:navigate>
                     Manajemen Peralatan
                 </flux:sidebar.item>
-                
+
                  <flux:sidebar.item
                     icon="clipboard-document-list"
                     :href="route('admin.orders.index')"
                     :current="request()->routeIs('admin.orders.*')"
                     wire:navigate>
                     Manajemen Pesanan
+                </flux:sidebar.item>
+
+                <flux:sidebar.item
+                    icon="building-storefront"
+                    :href="route('admin.studio.edit')"
+                    :current="request()->routeIs('admin.studio.*')"
+                    wire:navigate>
+                    Profil Studio
                 </flux:sidebar.item>
 
                 <flux:sidebar.item
