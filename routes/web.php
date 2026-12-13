@@ -6,6 +6,26 @@ use App\Http\Controllers\PhotographerBankAccountController;
 use App\Http\Controllers\StudioPageController;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ApiBridgeController;
+
+Route::prefix('api-bridge')->name('api-bridge.')->group(function () {
+    Route::get('/login', [ApiBridgeController::class, 'loginForm'])
+        ->name('login');
+
+    Route::post('/login', [ApiBridgeController::class, 'login'])
+        ->name('login.submit');
+
+    Route::middleware('web')->group(function () {
+        Route::get('/dashboard', [ApiBridgeController::class, 'dashboard'])
+            ->name('dashboard');
+
+        Route::post('/bookings', [ApiBridgeController::class, 'storeBooking'])
+            ->name('bookings.store');
+
+        Route::post('/logout', [ApiBridgeController::class, 'logout'])
+            ->name('logout');
+    });
+});
 
 // Beranda: daftar studio
 Route::get('/', [StudioPageController::class, 'index'])->name('home');

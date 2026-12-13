@@ -63,7 +63,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->role === 'customer' && $this->status === 'active';
     }
-private function studioIsActive(): bool
+    private function studioIsActive(): bool
     {
         return $this->studio?->status === 'active';
     }
