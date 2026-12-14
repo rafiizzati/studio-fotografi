@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
 
@@ -22,6 +23,7 @@
             ? ($user->studio?->name ?? __('Platform'))
             : __('Platform');
 
+        // Menghitung pengajuan studio yang masih menunggu persetujuan.
         $pendingApplications = $user?->isSuperAdmin()
             ? \App\Models\StudioApplication::where('status', 'pending')->count()
             : 0;
