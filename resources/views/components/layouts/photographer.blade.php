@@ -40,6 +40,16 @@
                     Dashboard
                 </flux:sidebar.item>
 
+                {{-- Jadwal Saya --}}
+                <flux:sidebar.item
+                    icon="calendar"
+                    :href="route('photographer.schedules.index')"
+                    :current="request()->routeIs('photographer.schedules.*')"
+                    wire:navigate
+                >
+                    Jadwal Saya
+                </flux:sidebar.item>
+
                 {{-- Rekening Bank --}}
                 <flux:sidebar.item
                     icon="wallet"

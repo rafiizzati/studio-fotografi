@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,12 +13,12 @@ return new class extends Migration
             $table->id();
             $table->string('name', 150);
             $table->string('slug', 160)->unique();
-            $table->string('city', 100)->nullable();
+            $table->string('city')->nullable();
             $table->text('address')->nullable();
             $table->text('description')->nullable();
             $table->string('whatsapp', 30)->nullable();
             $table->string('logo')->nullable();
-            $table->string('status', 20)->default('active'); // active | inactive
+            $table->string('status', 20)->default('active');
             $table->timestamps();
         });
     }

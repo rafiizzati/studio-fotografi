@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PhotographerCommission extends Model
 {
+    use ScopedByPhotographerStudio;
     protected $fillable = [
         'photographer_id',
         'commission_rate',

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PhotographerBankAccount;
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -14,7 +13,7 @@ class PhotographerBankAccountController extends Controller
 {
     public function index(): View
     {
-        Gate::authorize('viewAny', User::class);
+        Gate::authorize('viewAny', PhotographerBankAccount::class);
 
         $bankAccounts = PhotographerBankAccount::with([
             'photographer',
@@ -26,9 +25,11 @@ class PhotographerBankAccountController extends Controller
         return view('admin::admin.bank-accounts', compact('bankAccounts'));
     }
 
-    public function verify(Request $request, PhotographerBankAccount $bankAccount): RedirectResponse
-    {
-        Gate::authorize('viewAny', User::class);
+    public function verify(
+        Request $request,
+        PhotographerBankAccount $bankAccount
+    ): RedirectResponse {
+        Gate::authorize('verify', $bankAccount);
 
         $data = $request->validate([
             'verification_status' => [

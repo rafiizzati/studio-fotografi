@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PhotographerSchedule extends Model
 {
+    use ScopedByPhotographerStudio;
     protected $fillable = [
         'photographer_id',
         'schedule_date',

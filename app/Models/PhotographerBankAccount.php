@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Crypt;
 
 class PhotographerBankAccount extends Model
 {
+    use ScopedByPhotographerStudio;
     protected $fillable = [
         'photographer_id',
         'bank_name',

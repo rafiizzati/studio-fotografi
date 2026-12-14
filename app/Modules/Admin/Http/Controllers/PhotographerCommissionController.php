@@ -8,11 +8,14 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PhotographerCommissionController extends Controller
 {
-    // Menampilkan halaman daftar komisi
+    /**
+     * Menampilkan daftar komisi fotografer.
+     */
     public function index(): View
     {
         Gate::authorize('viewAny', User::class);
@@ -33,15 +36,19 @@ class PhotographerCommissionController extends Controller
         ));
     }
 
-    // Menyimpan komisi baru
+    /**
+     * Menyimpan komisi baru.
+     */
     public function store(Request $request): RedirectResponse
     {
-        Gate::authorize('viewAny', User::class);
+        Gate::authorize('create', User::class);
 
         $data = $request->validate([
             'photographer_id' => [
                 'required',
-                'exists:users,id',
+                Rule::exists('users', 'id')
+                    ->where('role', 'photographer')
+                    ->where('studio_id', $request->user()->studio_id),
             ],
             'commission_rate' => [
                 'required',
@@ -62,13 +69,7 @@ class PhotographerCommissionController extends Controller
 
         $photographer = User::findOrFail($data['photographer_id']);
 
-                if ($photographer->role !== 'photographer' || $photographer->studio_id !== $request->user()->studio_id) {
-            return back()->withErrors([
-                'photographer_id' => 'Pengguna yang dipilih bukan fotografer.',
-            ])->withInput();
-        }
-
-        // Memeriksa apakah periode komisi bertabrakan
+        // Memeriksa apakah periode komisi bertabrakan.
         $effectiveUntil = $data['effective_until'] ?? null;
 
         $overlap = PhotographerCommission::where(
@@ -96,7 +97,7 @@ class PhotographerCommissionController extends Controller
             ])->withInput();
         }
 
-        // Menyimpan data komisi
+        // Menyimpan data komisi.
         PhotographerCommission::create([
             'photographer_id' => $photographer->id,
             'commission_rate' => $data['commission_rate'],
